@@ -72,6 +72,7 @@
     .rotulo { display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--marca); margin-bottom: 10px; }
     .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .grade .cartao h3 { font-size: 16px; }
+    h3.so { font-size: 18px; margin: 28px 0 12px; }
     .instalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: p; }
     code { font: 13.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; padding: 2px 6px; }
     footer.largura { padding-bottom: 44px; margin-top: 88px; color: var(--suave); font-size: 14px; text-align: center; }
@@ -108,12 +109,13 @@
   <main>
     <div class="hero largura">
       <h1>Peça o vídeo.<br><span>Aprove cada etapa.</span></h1>
-      <p>O Estúdio é o app de Mac da Hallen Tech para produzir vídeos com inteligência artificial: do material que você gravou ao corte final, com cortes, montagem, música e legenda feitos no seu Mac.</p>
+      <p>O Estúdio é o app da Hallen Tech, para Mac, Windows e Linux, que produz vídeos com inteligência artificial: do material que você gravou ao corte final, com cortes, montagem, música e legenda feitos no seu computador.</p>
       <div class="botoes">
         <a class="botao principal" id="baixar" href="https://github.com/hallentech/estudio-releases/releases/latest">Baixar para Mac</a>
         <a class="botao secundario" href="#como">Como funciona</a>
       </div>
       <div class="nota" id="versao">Para Mac com Apple Silicon ou Intel. Assinado e notarizado pela Apple.</div>
+      <div class="nota" id="outros">Também para <a href="#instalar-windows">Windows</a> e <a href="#instalar-linux">Linux</a>.</div>
       <div class="moldura">
         <div class="barra"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
         <img src="telas/portao-cortes.png" alt="Aprovação dos cortes tomada por tomada, com o player do trecho e o ajuste de início e fim">
@@ -234,7 +236,7 @@
       <div class="grade">
         <div class="cartao"><h3>Primeira abertura guiada</h3><p>Seu nome, a pasta dos projetos, o motor de IA e as ferramentas do Mac, e o primeiro projeto já pronto.</p></div>
         <div class="cartao"><h3>Claude Code ou Abacus</h3><p>Escolha o motor de IA por projeto, com a sua própria conta.</p></div>
-        <div class="cartao"><h3>Avisos do macOS</h3><p>Quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.</p></div>
+        <div class="cartao"><h3>Avisos do sistema</h3><p>Quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.</p></div>
         <div class="cartao"><h3>@ para citar outro projeto</h3><p>A IA consulta materiais de outro projeto sem misturar as regras do pedido.</p></div>
         <div class="cartao"><h3>Seus arquivos ficam com você</h3><p>Vídeos, projetos e conversas ficam no seu Mac.</p></div>
         <div class="cartao"><h3>Atualização automática</h3><p>As versões novas chegam sozinhas, assinadas pela Hallen Tech, e se instalam quando nenhuma conversa está trabalhando.</p></div>
@@ -246,11 +248,24 @@
 
     <section id="instalar" class="largura">
       <h2>Instalar</h2>
-      <p class="sub">Leva um minuto. O app é assinado com o Developer ID da Hallen Tech e notarizado pela Apple, então abre direto.</p>
+      <p class="sub">Leva um minuto. No Mac, o app é assinado com o Developer ID da Hallen Tech e notarizado pela Apple, então abre direto.</p>
+      <h3 class="so">Mac</h3>
       <div class="instalar">
-        <div class="cartao"><div class="n">1</div><h3>Baixe</h3><p>Clique em <a href="#" onclick="document.getElementById('baixar').click(); return false;">Baixar para Mac</a> e abra o <code>.dmg</code>.</p></div>
+        <div class="cartao"><div class="n">1</div><h3>Baixe</h3><p>Clique em <a class="pacote" data-fim=".dmg" href="https://github.com/hallentech/estudio-releases/releases/latest">Baixar para Mac</a> e abra o <code>.dmg</code>.</p></div>
         <div class="cartao"><div class="n">2</div><h3>Arraste</h3><p>Leve o Estúdio para a pasta Aplicativos e abra.</p></div>
         <div class="cartao"><div class="n">3</div><h3>Configure</h3><p>Siga o passo a passo. Você vai precisar do Claude Code ou do Abacus com login e do ffmpeg; o Estúdio mostra os comandos.</p></div>
+      </div>
+      <h3 class="so" id="instalar-windows">Windows 10 e 11 (64 bits)</h3>
+      <div class="instalar">
+        <div class="cartao"><div class="n">1</div><h3>Baixe</h3><p><a class="pacote" data-fim="-setup.exe" href="https://github.com/hallentech/estudio-releases/releases/latest">Baixe o instalador</a> (<code>.exe</code>) e abra.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Instale</h3><p>O instalador ainda não tem a assinatura da Microsoft: se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>Configure</h3><p>O Estúdio precisa do Node.js (<code>winget install OpenJS.NodeJS.LTS</code>) e mostra os outros comandos no passo a passo.</p></div>
+      </div>
+      <h3 class="so" id="instalar-linux">Linux (x86_64)</h3>
+      <div class="instalar">
+        <div class="cartao"><div class="n">1</div><h3>AppImage</h3><p><a class="pacote" data-fim=".AppImage" href="https://github.com/hallentech/estudio-releases/releases/latest">Baixe o AppImage</a>, dê permissão de execução (<code>chmod +x</code>) e abra. Atualiza sozinho.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Ou o .deb</h3><p>No Ubuntu e no Debian, <a class="pacote" data-fim=".deb" href="https://github.com/hallentech/estudio-releases/releases/latest">baixe o .deb</a> e instale com <code>sudo apt install ./Estudio-*.deb</code>.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>Configure</h3><p>Precisa do Node.js e da WebKitGTK (já vem no Ubuntu 22.04 ou mais novo). O passo a passo mostra os comandos.</p></div>
       </div>
     </section>
   </main>
@@ -263,17 +278,31 @@
   </footer>
 
   <script>
-    // Botão de download: o .dmg da release mais nova, pela API pública do GitHub. Se a API não responder, o botão
-    // continua levando para a página da release mais nova.
+    // Botões de download pela API pública do GitHub (release mais nova). O botão principal escolhe o pacote do sistema
+    // de quem visita: .dmg no Mac, instalador .exe no Windows e AppImage no Linux. Se a API não responder, os links
+    // continuam levando para a página da release mais nova.
+    const ua = navigator.userAgent;
+    const so = /Windows/.test(ua) ? 'windows' : /Mac OS X|Macintosh/.test(ua) ? 'mac' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
+    const SO = {
+      mac: {fim: '.dmg', botao: 'Baixar para Mac', nota: 'Para Mac com Apple Silicon ou Intel. Assinado e notarizado pela Apple.', outros: 'Também para <a href="#instalar-windows">Windows</a> e <a href="#instalar-linux">Linux</a>.'},
+      windows: {fim: '-setup.exe', botao: 'Baixar para Windows', nota: 'Para Windows 10 e 11 de 64 bits.', outros: 'Também para <a href="#instalar">Mac</a> e <a href="#instalar-linux">Linux</a>.'},
+      linux: {fim: '.AppImage', botao: 'Baixar para Linux', nota: 'AppImage para Linux x86_64 (Ubuntu 22.04 ou mais novo). Há também o .deb.', outros: 'Também para <a href="#instalar">Mac</a> e <a href="#instalar-windows">Windows</a>.'},
+    };
+    const s = SO[so];
+    document.getElementById('baixar').textContent = s.botao;
+    document.getElementById('versao').textContent = s.nota;
+    document.getElementById('outros').innerHTML = s.outros;
     fetch('https://api.github.com/repos/hallentech/estudio-releases/releases/latest')
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rel) => {
-        const dmg = (rel.assets || []).find((a) => a.name.endsWith('.dmg'));
-        if (!dmg) return;
-        document.getElementById('baixar').href = dmg.browser_download_url;
-        const mb = Math.round(dmg.size / 1e6);
+        const acha = (fim) => (rel.assets || []).find((a) => a.name.endsWith(fim));
         const versao = String(rel.tag_name || '').replace(/^v/, '');
-        document.getElementById('versao').textContent = `Versão ${versao}, ${mb} MB. Para Mac com Apple Silicon ou Intel. Assinado e notarizado pela Apple.`;
+        for (const a of document.querySelectorAll('a.pacote')) { const p = acha(a.dataset.fim); if (p) a.href = p.browser_download_url; }
+        let p = acha(s.fim);
+        if (!p && so !== 'mac') { p = acha('.dmg'); document.getElementById('baixar').textContent = 'Baixar para Mac'; } // versão sem o pacote deste sistema
+        if (!p) return;
+        document.getElementById('baixar').href = p.browser_download_url;
+        document.getElementById('versao').textContent = `Versão ${versao}, ${Math.round(p.size / 1e6)} MB. ${p.name.endsWith(s.fim) ? s.nota : SO.mac.nota}`;
       })
       .catch(() => {});
   </script>
