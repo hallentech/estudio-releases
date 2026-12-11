@@ -102,7 +102,7 @@
   <header>
     <div class="largura">
       <a class="logo" href="#"><img src="icone.png" alt="">Estúdio</a>
-      <nav><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a></nav>
+      <nav><a href="#backup">Backup</a><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a></nav>
     </div>
   </header>
 
@@ -133,8 +133,23 @@
       </div>
     </section>
 
-    <section id="servidor" class="largura destaque">
+    <section id="backup" class="largura destaque">
       <span class="selo">Novo</span>
+      <h2>Backup dos projetos: <span>para onde você quiser.</span></h2>
+      <p class="sub">Guarde as conversas, as transcrições do Claude, os manifestos e os projetos em edição num disco externo, num servidor por SFTP ou rsync, ou na nuvem: Amazon S3, Cloudflare R2, Google Cloud Storage, Google Drive ou OneDrive. Tudo sai cifrado do computador, com versões, e o restic e o rclone já vêm no app.</p>
+      <div class="moldura">
+        <div class="barra"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
+        <img src="telas/backup.png" alt="Ajustes, aba Cópias: um destino em disco externo, uma rotina diária às 3h, o histórico com o último backup e a restauração por fotografia" loading="lazy">
+      </div>
+      <div class="passos">
+        <div class="cartao"><div class="n">1</div><h3>Escolha o destino</h3><p>Oito tipos, do HD externo ao Google Drive. Cada destino tem a própria senha, gerada pelo Estúdio e guardada no cofre do sistema; o provedor só vê blocos embaralhados.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Monte a rotina</h3><p>O que guardar, quando e por quanto tempo: a cada N horas, todo dia ou em dias da semana, com retenção de diárias, semanais e mensais. Renders, vídeos brutos e chaves ficam de fora, a não ser que você marque.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>Sem atrapalhar</h3><p>A rotina espera o Estúdio terminar o que está fazendo, roda quando o computador volta se estava desligado e confere o repositório toda semana.</p></div>
+        <div class="cartao"><div class="n">4</div><h3>Restaure sem medo</h3><p>Navegue pelas fotografias e traga tudo ou só uma pasta, sempre para uma pasta nova, nunca por cima do que existe. Funciona igual no app e no servidor.</p></div>
+      </div>
+    </section>
+
+    <section id="servidor" class="largura destaque">
       <h2>Estúdio no servidor: <span>produza de qualquer lugar.</span></h2>
       <p class="sub">Rode o Estúdio numa VPS, com Docker ou com o pacote para Linux, e use pelo navegador ou pelo próprio app. As conversas continuam trabalhando com o computador desligado, e o app troca entre o seu computador e os servidores pela barra lateral, sem reiniciar.</p>
       <div class="moldura">
@@ -255,7 +270,7 @@
         <div class="cartao"><h3>Claude Code ou Abacus</h3><p>Escolha o motor de IA por projeto, com a sua própria conta.</p></div>
         <div class="cartao"><h3>Avisos do sistema</h3><p>Quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.</p></div>
         <div class="cartao"><h3>@ para citar outro projeto</h3><p>A IA consulta materiais de outro projeto sem misturar as regras do pedido.</p></div>
-        <div class="cartao"><h3>Seus arquivos ficam com você</h3><p>Vídeos, projetos e conversas ficam no seu computador ou no seu servidor.</p></div>
+        <div class="cartao"><h3>Seus arquivos ficam com você</h3><p>Vídeos, projetos e conversas ficam no seu computador ou no seu servidor, e o backup vai para o destino que você escolher.</p></div>
         <div class="cartao"><h3>Atualização automática</h3><p>As versões novas chegam sozinhas, assinadas pela Hallen Tech, e se instalam quando nenhuma conversa está trabalhando.</p></div>
         <div class="cartao"><h3>Fila sob controle</h3><p>Passe um pedido para a frente, pause outro e limite quantas conversas cada projeto roda ao mesmo tempo.</p></div>
         <div class="cartao"><h3>Consumo à vista</h3><p>A barra lateral mostra quanto já foi usado do Claude, do Abacus e do ElevenLabs, sem abrir o site de cada um.</p></div>
