@@ -102,7 +102,7 @@
   <header>
     <div class="largura">
       <a class="logo" href="#"><img src="icone.png" alt="">Estúdio</a>
-      <nav><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a></nav>
+      <nav><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a></nav>
     </div>
   </header>
 
@@ -133,8 +133,23 @@
       </div>
     </section>
 
-    <section id="redes" class="largura destaque">
+    <section id="servidor" class="largura destaque">
       <span class="selo">Novo</span>
+      <h2>Estúdio no servidor: <span>produza de qualquer lugar.</span></h2>
+      <p class="sub">Rode o Estúdio numa VPS, com Docker ou com o pacote para Linux, e use pelo navegador ou pelo próprio app. As conversas continuam trabalhando com o computador desligado, e o app troca entre o seu computador e os servidores pela barra lateral, sem reiniciar.</p>
+      <div class="moldura">
+        <div class="barra"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
+        <img src="telas/servidor.png" alt="Ajustes do Estúdio com a conexão (este computador e um servidor salvo), o seletor de conexão na barra lateral e as chaves do MCP" loading="lazy">
+      </div>
+      <div class="passos">
+        <div class="cartao"><div class="n">1</div><h3>Suba o servidor</h3><p>Imagem pronta no Docker Hub (<code>hallentech/estudio</code>) com o kit de instalação, ou o pacote para Linux. Acesso com senha, e cada navegador ou app vira um dispositivo que você revoga quando quiser.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Leve os seus projetos</h3><p>"Levar para um servidor" gera um pacote com os projetos, as pronúncias e as permissões; o servidor clona cada repositório com a chave SSH dele e já deixa tudo pronto.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>Troque sem reiniciar</h3><p>Este computador e os servidores salvos ficam no rodapé da barra lateral. O Estúdio do computador segue rodando enquanto você usa o servidor.</p></div>
+        <div class="cartao"><div class="n">4</div><h3>Chaves do MCP</h3><p>Ligue o Claude de outra máquina ao Estúdio com uma chave por lugar: completa ou só leitura, com o último uso à vista e revogação num clique.</p></div>
+      </div>
+    </section>
+
+    <section id="redes" class="largura destaque">
       <h2>Redes sociais: <span>cada marca com a sua cara, em cada rede.</span></h2>
       <p class="sub">Peça um post, um carrossel, um story ou o lote da semana. A IA escreve no tom da marca e monta as imagens no formato de cada rede: Instagram, Facebook, TikTok, LinkedIn e YouTube. Nada sai sem o seu OK: depois da aprovação, o Estúdio manda ao Postiz como rascunho, agendado ou publicado na hora.</p>
       <div class="moldura">
@@ -240,7 +255,7 @@
         <div class="cartao"><h3>Claude Code ou Abacus</h3><p>Escolha o motor de IA por projeto, com a sua própria conta.</p></div>
         <div class="cartao"><h3>Avisos do sistema</h3><p>Quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.</p></div>
         <div class="cartao"><h3>@ para citar outro projeto</h3><p>A IA consulta materiais de outro projeto sem misturar as regras do pedido.</p></div>
-        <div class="cartao"><h3>Seus arquivos ficam com você</h3><p>Vídeos, projetos e conversas ficam no seu Mac.</p></div>
+        <div class="cartao"><h3>Seus arquivos ficam com você</h3><p>Vídeos, projetos e conversas ficam no seu computador ou no seu servidor.</p></div>
         <div class="cartao"><h3>Atualização automática</h3><p>As versões novas chegam sozinhas, assinadas pela Hallen Tech, e se instalam quando nenhuma conversa está trabalhando.</p></div>
         <div class="cartao"><h3>Fila sob controle</h3><p>Passe um pedido para a frente, pause outro e limite quantas conversas cada projeto roda ao mesmo tempo.</p></div>
         <div class="cartao"><h3>Consumo à vista</h3><p>A barra lateral mostra quanto já foi usado do Claude, do Abacus e do ElevenLabs, sem abrir o site de cada um.</p></div>
