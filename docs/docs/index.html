@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia do servidor | Estúdio</title>
+  <meta name="description" content="Como instalar e usar o Estúdio em modo servidor: Docker ou Linux com systemd, acesso seguro, primeiros ajustes, atualização e comandos.">
+  <meta property="og:title" content="Guia do servidor | Estúdio">
+  <meta property="og:description" content="Instale o Estúdio numa VPS com Docker ou no Linux e produza vídeos de qualquer lugar.">
+  <meta property="og:image" content="https://estudio.hallentech.com/telas/servidor.png">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <style>
+    :root {
+      --fundo: #0b0e14; --painel: #131822; --linha: #232a36; --texto: #e7ebf1; --suave: #8d97a7;
+      --marca: #fe7602; --marca2: #ffc301; --azul: #03e7fc; --raio: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --fundo: #f5f5f7; --painel: #ffffff; --linha: #dfe2e8; --texto: #1d1d1f; --suave: #5f6673; --azul: #0183fb; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--marca); }
+    .largura { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 18px 0; border-bottom: 1px solid var(--linha); }
+    header .largura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; color: var(--texto); }
+    .logo img { width: 30px; height: 30px; display: block; }
+    .logo span { color: var(--suave); font-weight: 500; }
+    header nav a { color: var(--suave); text-decoration: none; margin-left: 22px; font-size: 15px; }
+    header nav a:hover { color: var(--texto); }
+    .corpo { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding-top: 36px; }
+    aside { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow: auto; font-size: 14px; }
+    aside b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); margin: 0 0 8px; }
+    aside a { display: block; color: var(--suave); text-decoration: none; padding: 4px 0 4px 12px; border-left: 2px solid var(--linha); }
+    aside a:hover, aside a.ativo { color: var(--texto); border-left-color: var(--marca); }
+    main { min-width: 0; padding-bottom: 60px; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 14px; }
+    h1 span { background: linear-gradient(90deg, var(--marca2), var(--marca)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .intro { color: var(--suave); font-size: 18px; max-width: 760px; margin: 0 0 28px; }
+    h2 { font-size: 28px; letter-spacing: -0.02em; line-height: 1.2; margin: 64px 0 12px; padding-top: 8px; }
+    h3 { font-size: 19px; margin: 32px 0 8px; }
+    p, li { max-width: 800px; }
+    ol, ul { padding-left: 22px; }
+    li { margin: 4px 0; }
+    code { font: 13.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--painel); border: 1px solid var(--linha); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+    pre { position: relative; background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; overflow-x: auto; margin: 12px 0 18px; max-width: 900px; }
+    pre code { background: none; border: 0; padding: 0; font-size: 13.5px; line-height: 1.6; overflow-wrap: normal; white-space: pre; }
+    pre .com { color: var(--suave); }
+    .copiar { position: absolute; top: 8px; right: 8px; font: 600 12px -apple-system, sans-serif; color: var(--suave); background: var(--fundo); border: 1px solid var(--linha); border-radius: 7px; padding: 4px 9px; cursor: pointer; }
+    .copiar:hover { color: var(--texto); }
+    table { border-collapse: collapse; width: 100%; max-width: 900px; margin: 12px 0 18px; font-size: 14.5px; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+    td:first-child code { white-space: nowrap; }
+    th { color: var(--suave); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+    .escolha { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; max-width: 900px; }
+    .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 18px 20px; }
+    .cartao h3 { margin: 0 0 6px; font-size: 17px; }
+    .cartao p { margin: 0; color: var(--suave); font-size: 15px; }
+    .cartao .selo { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, var(--marca2), var(--marca)); color: #1d1d1f; margin-bottom: 8px; }
+    .aviso { border: 1px solid var(--linha); border-left: 3px solid var(--marca); background: var(--painel); border-radius: 10px; padding: 12px 16px; margin: 16px 0; max-width: 900px; font-size: 15px; }
+    .aviso.info { border-left-color: var(--azul); }
+    .aviso b:first-child { display: block; margin-bottom: 2px; }
+    .passo { counter-increment: passo; }
+    .baixar { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 11px; font-weight: 600; text-decoration: none; background: linear-gradient(135deg, var(--marca2), var(--marca)); color: #1d1d1f; margin: 6px 0 4px; }
+    footer { border-top: 1px solid var(--linha); margin-top: 40px; padding: 30px 0 44px; color: var(--suave); font-size: 14px; text-align: center; }
+    footer a { color: var(--suave); }
+    @media (max-width: 900px) {
+      .corpo { grid-template-columns: 1fr; gap: 0; }
+      aside { position: static; max-height: none; margin-bottom: 18px; }
+      header nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="largura">
+      <a class="logo" href="../"><img src="../icone.png" alt="">Estúdio <span>· Guia do servidor</span></a>
+      <nav><a href="../">Início</a><a href="../#servidor">Servidor</a><a href="../#instalar">Baixar o app</a><a href="https://hub.docker.com/r/hallentech/estudio">Docker Hub</a></nav>
+    </div>
+  </header>
+
+  <div class="largura corpo">
+    <aside>
+      <b>Neste guia</b>
+      <a href="#escolha">Qual instalação</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#docker">Instalar com Docker</a>
+      <a href="#linux">Instalar no Linux (systemd)</a>
+      <a href="#acesso">Acessar de fora</a>
+      <a href="#entrar">Primeiro acesso</a>
+      <a href="#projetos">Levar os projetos</a>
+      <a href="#chaves">Chaves e contas</a>
+      <a href="#celular">Celular (Telegram)</a>
+      <a href="#mcp">MCP de outra máquina</a>
+      <a href="#backup">Backup</a>
+      <a href="#gastos">Gastos somados</a>
+      <a href="#uso">No dia a dia</a>
+      <a href="#atualizar">Atualizar e voltar</a>
+      <a href="#comandos">Comandos</a>
+      <a href="#problemas">Problemas comuns</a>
+      <a href="#seguranca">Segurança</a>
+    </aside>
+
+    <main>
+      <h1>Estúdio no servidor: <span>instalação e uso</span></h1>
+      <p class="intro">O modo servidor roda o Estúdio numa máquina Linux, como uma VPS, e a mesma tela abre no navegador ou no app do Estúdio. As conversas continuam trabalhando com o seu computador desligado, e você aprova as etapas de onde estiver, até pelo celular.</p>
+
+      <h2 id="escolha">Qual instalação escolher</h2>
+      <div class="escolha">
+        <div class="cartao"><span class="selo">Recomendado</span><h3>Docker</h3><p>Imagem pronta <code>hallentech/estudio</code> com Node, ffmpeg, Chromium, git, Python, restic, rclone, gh e glab. Um script configura tudo e a atualização pode ser automática.</p></div>
+        <div class="cartao"><h3>Linux com systemd</h3><p>Pacote <code>.tar.gz</code> instalado como serviço <code>estudio</code>, sem Docker. Bom para quem já administra a máquina e quer tudo nativo.</p></div>
+        <div class="cartao"><h3>App conectado</h3><p>Nos dois casos, o app do Estúdio no Mac, Windows ou Linux conecta no servidor e troca entre ele e o seu computador pela barra lateral.</p></div>
+      </div>
+      <div class="aviso info"><b>O app de Linux não é o servidor.</b>O AppImage e o .deb da <a href="../#instalar-linux">página inicial</a> são o app de desktop, com janela. Para uma VPS sem tela, use o Docker ou o pacote do servidor deste guia.</div>
+
+      <h2 id="requisitos">Requisitos</h2>
+      <ul>
+        <li><b>Sistema:</b> Linux x86_64 (a imagem Docker também sai para arm64 quando marcada). Para o pacote nativo: Debian 12+ ou Ubuntu 22.04+ com systemd.</li>
+        <li><b>Máquina:</b> mínimo de 6 GB de memória e 20 GB livres; recomendado 4 núcleos, 8 GB e 100 GB livres (renders e vídeos brutos ocupam espaço).</li>
+        <li><b>Conta do Claude</b> com acesso ao Claude Code (o login é feito uma vez dentro do servidor). O Estúdio não é afiliado à Anthropic.</li>
+        <li><b>Acesso por SSH</b> ao servidor, com <code>sudo</code>.</li>
+        <li>Docker Engine com Docker Compose v2 (opção Docker) ou Node 20+, <code>curl</code> e <code>git</code> (opção nativa; o <code>preparar-vps.sh</code> instala).</li>
+      </ul>
+
+      <h2 id="docker">Instalar com Docker</h2>
+      <h3>1. Instale o Docker (se ainda não tiver)</h3>
+      <pre><code>curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker "$USER"     <span class="com"># saia e entre de novo no SSH para valer</span></code></pre>
+
+      <h3>2. Baixe o kit e configure</h3>
+      <pre><code>mkdir estudio &amp;&amp; cd estudio
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/saida" hallentech/estudio estudio-kit
+sh configurar.sh</code></pre>
+      <p>O <code>estudio-kit</code> grava na pasta o <code>docker-compose.yml</code>, o <code>env.exemplo</code>, o README e os scripts. O <code>configurar.sh</code>:</p>
+      <ol>
+        <li>pergunta a pasta dos dados (padrão <code>/srv/estudio</code>), a versão (<code>latest</code>, <code>staging</code> ou uma fixa, como <code>0.16.0</code>), a porta (padrão <code>4317</code>) e os endereços de acesso;</li>
+        <li>cria as pastas com o dono certo (uid 1000) e o <code>.env</code>;</li>
+        <li>sobe o contêiner, que instala o Claude Code na primeira subida pelo instalador oficial;</li>
+        <li>pede a senha do Estúdio (mínimo de 10 caracteres);</li>
+        <li>abre o login do Claude Code (digite <code>/login</code> e siga o link);</li>
+        <li>oferece a atualização automática a cada 10 minutos.</li>
+      </ol>
+      <p>Pode rodar o <code>configurar.sh</code> de novo quando quiser: o que já está pronto é pulado.</p>
+
+      <h3>Sem o script, à mão</h3>
+      <pre><code>cp env.exemplo .env                       <span class="com"># e ajuste</span>
+sudo mkdir -p /srv/estudio/{dados,Projetos,claude,ssh,config,local}
+sudo chown -R 1000:1000 /srv/estudio
+docker compose -p estudio pull &amp;&amp; docker compose -p estudio up -d --no-build
+docker compose -p estudio exec -it estudio estudio-servidor senha
+docker compose -p estudio exec -it estudio claude          <span class="com"># /login, uma vez</span></code></pre>
+
+      <h3>Pastas</h3>
+      <p>Tudo o que muda fica fora do contêiner, na pasta do <code>ESTUDIO_PASTA</code>. O contêiner pode ser apagado e recriado a qualquer hora.</p>
+      <table>
+        <tr><th>Pasta</th><th>No contêiner</th><th>O que guarda</th></tr>
+        <tr><td><code>dados/</code></td><td><code>/dados</code></td><td>Conversas, pedidos, portões, senha (só o hash), dispositivos, chaves das APIs e tokens.</td></tr>
+        <tr><td><code>Projetos/</code></td><td><code>/projetos</code></td><td>Os repositórios dos projetos de vídeo.</td></tr>
+        <tr><td><code>claude/</code></td><td><code>~/.claude</code></td><td>Login, configuração, plugins e skills do Claude Code.</td></tr>
+        <tr><td><code>ssh/</code></td><td><code>~/.ssh</code> (só leitura)</td><td>Chave SSH própria, se preferir em vez da gerada pela tela.</td></tr>
+        <tr><td><code>config/</code></td><td><code>~/.config</code></td><td>rclone, nome e e-mail do git e outras ferramentas.</td></tr>
+        <tr><td><code>local/</code></td><td><code>~/.local</code></td><td>O Claude Code instalado (ele se atualiza sozinho).</td></tr>
+      </table>
+
+      <h3>Configuração (<code>.env</code>)</h3>
+      <table>
+        <tr><th>Variável</th><th>Padrão</th><th>Para quê</th></tr>
+        <tr><td><code>ESTUDIO_VERSAO</code></td><td><code>latest</code></td><td>Tag da imagem: <code>latest</code>, uma versão fixa ou <code>staging</code> (em teste).</td></tr>
+        <tr><td><code>ESTUDIO_PASTA</code></td><td><code>/srv/estudio</code></td><td>Pasta dos volumes.</td></tr>
+        <tr><td><code>ESTUDIO_PORTA_FORA</code></td><td><code>4317</code></td><td>Porta da tela no servidor (só em <code>127.0.0.1</code>).</td></tr>
+        <tr><td><code>ESTUDIO_HOSTS</code></td><td>vazio</td><td>Endereços de acesso além de <code>127.0.0.1</code> e <code>localhost</code>, com a porta, separados por vírgula.</td></tr>
+        <tr><td><code>ESTUDIO_PROXY_CONFIAVEL</code></td><td><code>0</code></td><td><code>1</code> só atrás de um proxy que preenche <code>X-Forwarded-For</code>.</td></tr>
+        <tr><td><code>ESTUDIO_RCLONE_DESTINO</code></td><td>vazio</td><td>Destino da cópia simples com o rclone, ex.: <code>onedrive:Estudio</code>.</td></tr>
+      </table>
+      <p>Depois de mudar: <code>docker compose -p estudio up -d --no-build</code>.</p>
+
+      <h2 id="linux">Instalar no Linux com systemd (sem Docker)</h2>
+      <h3>1. Baixe o pacote do servidor</h3>
+      <a class="baixar" id="pacote-servidor" href="https://github.com/hallentech/estudio-releases/releases/latest">Pacote do servidor <span class="v">0.16.0</span> (.tar.gz)</a>
+      <p>Ou direto na VPS, conferindo o SHA-256:</p>
+      <pre><code>V=<span class="v">0.16.0</span>
+U=https://github.com/hallentech/estudio-releases/releases/download/v$V
+curl -fLO "$U/estudio-servidor-$V-linux.tar.gz" -fLO "$U/estudio-servidor-$V-linux.tar.gz.sha256"
+sha256sum -c "estudio-servidor-$V-linux.tar.gz.sha256"
+tar -xzf "estudio-servidor-$V-linux.tar.gz" &amp;&amp; cd "estudio-servidor-$V"</code></pre>
+
+      <h3>2. Prepare a máquina (VPS nova)</h3>
+      <pre><code>sudo bash preparar-vps.sh</code></pre>
+      <p>Instala Node 22, ffmpeg, git, Chromium e as bibliotecas dos renders, fontes, Python 3, rclone, o Claude Code e o pnpm (Debian e Ubuntu). Não abre portas nem mexe no firewall. Se a máquina já tem tudo isso, pule.</p>
+
+      <h3>3. Instale o serviço</h3>
+      <pre><code>sudo ./instalar.sh</code></pre>
+      <p>Cria o usuário <code>estudio</code> (sem login), copia o Estúdio para <code>/opt/estudio</code>, cria <code>/etc/estudio/servidor.env</code> na primeira vez e liga o serviço <code>estudio</code>. Os dados ficam em <code>/var/lib/estudio</code>.</p>
+
+      <h3>4. Senha, login do Claude Code e chave do git</h3>
+      <pre><code>sudo estudio-servidor senha                       <span class="com"># senha da tela (mínimo de 10 caracteres)</span>
+sudo -u estudio -H claude                         <span class="com"># /login, uma vez</span>
+estudio-servidor estado                           <span class="com"># serviço ativo e orquestrador respondendo</span></code></pre>
+      <p>A chave SSH para clonar os projetos pode ser gerada pela tela (veja <a href="#projetos">Levar os projetos</a>).</p>
+
+      <h3>Configuração (<code>/etc/estudio/servidor.env</code>)</h3>
+      <table>
+        <tr><th>Variável</th><th>Para quê</th></tr>
+        <tr><td><code>ESTUDIO_ENDERECO</code></td><td>Onde escutar; padrão <code>127.0.0.1</code>.</td></tr>
+        <tr><td><code>ESTUDIO_PORTA</code></td><td>Porta; padrão <code>4317</code>.</td></tr>
+        <tr><td><code>ESTUDIO_HOSTS</code></td><td>Nomes pelos quais a tela é aberta (ex.: <code>vps.seu-tailnet.ts.net</code>), separados por vírgula.</td></tr>
+        <tr><td><code>ESTUDIO_PROXY_CONFIAVEL</code></td><td><code>1</code> atrás de um proxy (Caddy, <code>tailscale serve</code>).</td></tr>
+        <tr><td><code>ESTUDIO_RCLONE_DESTINO</code></td><td>Destino da cópia diária com o rclone.</td></tr>
+      </table>
+      <p>Depois de mudar: <code>sudo estudio-servidor reiniciar</code>.</p>
+
+      <h2 id="acesso">Acessar de fora</h2>
+      <p>O Estúdio escuta só em <code>127.0.0.1</code> do servidor. Escolha um destes caminhos para chegar até ele:</p>
+      <h3>Túnel SSH (o mais simples, nada a instalar)</h3>
+      <pre><code>ssh -N -L 4317:127.0.0.1:4317 usuario@servidor</code></pre>
+      <p>Com o túnel aberto, abra <code>http://127.0.0.1:4317</code>. Para as prévias do Remotion e do HyperFrames, inclua também <code>-L 4110:127.0.0.1:4110 -L 3210:127.0.0.1:3210</code>. Numa porta local diferente, ponha <code>127.0.0.1:&lt;porta&gt;</code> em <code>ESTUDIO_HOSTS</code>.</p>
+      <h3>Tailscale (recomendado para o dia a dia)</h3>
+      <pre><code>sudo tailscale serve --bg 4317</code></pre>
+      <p>Publica o Estúdio só dentro da sua tailnet, com HTTPS. Ponha o nome da máquina (ex.: <code>vps.seu-tailnet.ts.net</code>) em <code>ESTUDIO_HOSTS</code> e <code>ESTUDIO_PROXY_CONFIAVEL=1</code>. No Docker, a outra opção é trocar o <code>127.0.0.1</code> das portas do <code>docker-compose.yml</code> pelo IP da Tailscale.</p>
+      <h3>Domínio com HTTPS (Caddy, Nginx, Traefik)</h3>
+      <pre><code><span class="com"># /etc/caddy/Caddyfile</span>
+estudio.seudominio.com {
+    reverse_proxy 127.0.0.1:4317
+}</code></pre>
+      <p>Ponha o domínio em <code>ESTUDIO_HOSTS</code> e <code>ESTUDIO_PROXY_CONFIAVEL=1</code>. Cada prévia (portas 4110 a 4112 e 3210 a 3212) precisa de um endereço com HTTPS próprio, se você for usá-las por fora.</p>
+      <div class="aviso"><b>Nunca abra a porta 4317 direto para a internet sem HTTPS.</b>O Estúdio roda agentes que executam comandos na máquina. Mesmo com a senha, prefira a Tailscale ou um proxy com HTTPS.</div>
+
+      <h2 id="entrar">Primeiro acesso</h2>
+      <ol>
+        <li>Abra o endereço no navegador, digite a senha e dê um nome ao dispositivo ("Chrome no Mac").</li>
+        <li>Cada navegador ou app vira um dispositivo em <b>Ajustes → Sistema → Dispositivos conectados</b>, onde dá para revogar. Depois de 5 senhas erradas, o endereço espera 15 minutos.</li>
+        <li>Em <b>Ajustes → Sistema → Diagnóstico do servidor</b>, confira o que falta para produzir: programas, login do Claude Code, disco, memória e chaves.</li>
+        <li>No primeiro uso, informe o nome e o e-mail dos commits (Ajustes → Preferências); no servidor eles ficam em <code>~/.config/git/config</code>.</li>
+      </ol>
+      <h3>Pelo app do Estúdio</h3>
+      <p>No app do Mac, Windows ou Linux: <b>Ajustes → Sistema → Conexão → Conectar a outro servidor</b>, com o endereço e a senha. Depois disso, a troca entre "Este computador" e cada servidor fica no rodapé da barra lateral, sem reiniciar. O Estúdio do computador continua rodando enquanto a tela mostra o servidor.</p>
+
+      <h2 id="projetos">Levar os projetos do computador</h2>
+      <ol>
+        <li><b>No servidor</b>, em <b>Ajustes → Projetos → Importar do desktop</b>, gere a chave SSH do servidor e cadastre a chave pública no GitHub (Settings → SSH and GPG keys) ou no GitLab (Preferences → SSH Keys). "Testar no GitHub" confirma o acesso.</li>
+        <li><b>No computador</b>, faça o push dos projetos e, em <b>Ajustes → Projetos → Levar para um servidor</b>, escolha os projetos e gere o pacote (vai para Downloads). Ele leva o manifesto, as pronúncias decididas e as regras "sempre".</li>
+        <li><b>No servidor</b>, escolha o pacote, confira a lista e importe. Cada projeto é clonado do remoto, com a porta do Remotion Studio ajustada; dá para já instalar as dependências.</li>
+      </ol>
+      <p>Não vão no pacote: chaves e senhas, o histórico das conversas e os arquivos fora do git (narrações, brutos, renders). Para criar um projeto novo direto no servidor, use "Criar do zero" com o GitHub ou o GitLab conectados (Ajustes → Acessos → GitHub e GitLab: o login do <code>gh</code> é por código de dispositivo e o do <code>glab</code> por token).</p>
+
+      <h2 id="chaves">Chaves e contas</h2>
+      <p>Tudo entra pela tela, em <b>Ajustes → Acessos</b>, e fica em <code>dados/</code> em arquivos com permissão 600 (servidor não tem Keychain).</p>
+      <table>
+        <tr><th>Conta</th><th>Como ligar no servidor</th></tr>
+        <tr><td>ElevenLabs</td><td>Cole a chave da API (<code>sk_…</code>).</td></tr>
+        <tr><td>Postiz</td><td>Cole a chave da API. O monitor avisa quando um post dá erro ou não sai no horário.</td></tr>
+        <tr><td>YouTube</td><td>Cole o <code>client_secret.json</code> do Google Cloud, escolha a conta e conecte cada projeto ao canal dele (Configuração do projeto). No fim do consentimento, o Google abre <code>http://127.0.0.1:…</code>, que não carrega: copie esse endereço da barra e cole no Estúdio. Marque a leitura do Analytics para a tela Desempenho. Com o app do Google Cloud em "Teste", o acesso vence em 7 dias, e o Estúdio avisa um dia antes.</td></tr>
+        <tr><td>GitHub e GitLab</td><td>Login do <code>gh</code> e do <code>glab</code> pela tela.</td></tr>
+        <tr><td>Telegram</td><td>Veja <a href="#celular">Celular</a>.</td></tr>
+      </table>
+
+      <h2 id="celular">Celular pelo Telegram</h2>
+      <ol>
+        <li>No Telegram, fale com o <b>@BotFather</b>, crie um bot com <code>/newbot</code> e copie o token.</li>
+        <li>Em <b>Ajustes → Acessos → Celular</b>, grave o token e clique em <b>Ligar um chat</b>: abra o link no celular e toque em Iniciar. O bot só responde a esse chat. "Mandar um teste" confirma. Cada instalação (o Mac e o servidor) precisa do próprio bot.</li>
+        <li>Preencha o endereço do Estúdio (o do servidor) para os avisos trazerem o botão "Abrir no Estúdio", e escolha quando mandar os avisos.</li>
+        <li>Pronto: os portões chegam no celular com os botões. Dá para aprovar, pedir ajuste, decidir listas item a item, escolher amostras de pronúncia ouvindo o áudio e responder perguntas do enredo.</li>
+      </ol>
+      <p>Também chegam os avisos do Postiz, os comentários novos do YouTube, as pendências depois de publicar (fixar comentário, título B, vídeo relacionado, com o botão "feito") e, se você quiser, o resumo da semana com o desempenho dos vídeos.</p>
+
+      <h2 id="mcp">MCP: o Claude de outra máquina usando o Estúdio</h2>
+      <p>O Estúdio responde MCP em <code>&lt;endereço&gt;/mcp</code>. Em <b>Ajustes → Sistema → Chaves do MCP</b>, crie uma chave por lugar (completa: consultar e mandar pedidos; só leitura: consultar). O token aparece uma vez, com o comando pronto:</p>
+      <pre><code>claude mcp add --scope user --transport http estudio https://estudio.seudominio.com/mcp \
+  --header "Authorization: Bearer emcp_..."</code></pre>
+      <p>Pelo túnel SSH, o endereço é o do túnel (ex.: <code>http://127.0.0.1:4317/mcp</code>), e o MCP só responde com ele aberto.</p>
+
+      <h2 id="backup">Backup</h2>
+      <p>Em <b>Ajustes → Cópias</b>: destinos (disco, SFTP, rsync, Amazon S3, Cloudflare R2, Google Cloud Storage, Google Drive e OneDrive) e rotinas com agenda e retenção, cifradas pelo restic. No Docker, um destino em disco precisa de uma pasta mapeada como volume (ex.: <code>/backup</code>). Google Drive e OneDrive: como o servidor não tem navegador, a tela mostra um <code>rclone authorize …</code> para rodar num computador com navegador; cole o token que ele imprimir.</p>
+      <p>Há também a cópia simples com o rclone: defina <code>ESTUDIO_RCLONE_DESTINO</code> e rode <code>estudio-servidor copia</code> (no nativo, <code>sudo systemctl enable --now estudio-copia.timer</code> liga a cópia diária às 4h30).</p>
+
+      <h2 id="gastos">Gastos do computador e do servidor juntos</h2>
+      <ol>
+        <li>No servidor, calcule os gastos uma vez (tela Gastos) e crie uma chave <b>só leitura</b> em Ajustes → Sistema → Chaves do MCP.</li>
+        <li>No computador, em <b>Gastos → Somar outro Estúdio</b>, cole o endereço do servidor (HTTPS) e a chave.</li>
+      </ol>
+      <p>Os gastos do Claude e do ElevenLabs dos dois lados passam a aparecer juntos, sem contar a mesma mensagem duas vezes.</p>
+
+      <h2 id="uso">No dia a dia</h2>
+      <ul>
+        <li><b>Arquivos:</b> pela tela, vídeos e músicas sobem em partes de 32 MB (até 50 GB por arquivo), e o envio continua de onde parou se a rede cair. No app conectado, use "Escolher…" (arrastar do Finder só vale no Estúdio local). Cada prévia tem o link "Baixar".</li>
+        <li><b>Prévias:</b> "Abrir no Remotion Studio" e "Abrir no HyperFrames" funcionam de fora, sempre atrás do login do Estúdio.</li>
+        <li><b>Avisos:</b> o navegador mostra a notificação quando a aba não está em foco (pede permissão; precisa de HTTPS ou <code>127.0.0.1</code>). O app conectado usa os avisos do sistema, e o Telegram leva tudo ao celular.</li>
+        <li><b>Links dos portões:</b> abrem em abas novas do navegador de quem está olhando; permita pop-ups do endereço.</li>
+        <li><b>Desempenho:</b> a tela Desempenho mostra views, horas assistidas, quanto foi assistido em média e inscritos de cada vídeo, pelo YouTube Analytics (marque a leitura do Analytics ao conectar o YouTube).</li>
+      </ul>
+
+      <h2 id="atualizar">Atualizar e voltar uma versão</h2>
+      <h3>Docker</h3>
+      <pre><code>sh atualizar.sh               <span class="com"># baixa a imagem da tag do .env e recria, só com o Estúdio ocioso</span>
+sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minutos (timer estudio-atualiza)</span></code></pre>
+      <p>Para voltar, ponha a versão anterior em <code>ESTUDIO_VERSAO</code> (ex.: <code>0.15.0</code>) e rode <code>docker compose -p estudio up -d --no-build</code>. Para trazer a versão nova do kit (compose, README e scripts), rode o <code>estudio-kit</code> de novo na mesma pasta: o <code>.env</code> não é tocado.</p>
+      <h3>Linux nativo</h3>
+      <p>Baixe o pacote novo e rode <code>sudo ./instalar.sh</code> de dentro dele. Os dados e o <code>servidor.env</code> ficam; a versão anterior vai para <code>/opt/estudio.anterior</code>. Para voltar: troque as duas pastas e rode <code>sudo estudio-servidor reiniciar</code>.</p>
+      <p>O Claude Code se atualiza sozinho nos dois casos.</p>
+
+      <h2 id="comandos">Comandos</h2>
+      <p>No Docker, cada comando vai precedido de <code>docker compose -p estudio exec -it estudio</code>; no nativo, de <code>sudo</code> quando mexe na configuração.</p>
+      <table>
+        <tr><th>Comando</th><th>O que faz</th></tr>
+        <tr><td><code>estudio-servidor senha</code></td><td>Define ou troca a senha.</td></tr>
+        <tr><td><code>estudio-servidor dispositivos</code></td><td>Lista quem entrou.</td></tr>
+        <tr><td><code>estudio-servidor revogar &lt;id|todos&gt;</code></td><td>Tira o acesso de um dispositivo ou de todos.</td></tr>
+        <tr><td><code>estudio-servidor chaves-mcp</code></td><td>Lista as chaves do MCP.</td></tr>
+        <tr><td><code>estudio-servidor nova-chave-mcp "&lt;nome&gt;" [leitura]</code></td><td>Cria uma chave do MCP.</td></tr>
+        <tr><td><code>estudio-servidor revogar-chave-mcp &lt;id|todas&gt;</code></td><td>Revoga chaves do MCP.</td></tr>
+        <tr><td><code>estudio-servidor token</code> / <code>novo-token</code></td><td>Mostra ou troca o token mestre (entra sem senha: guarde como uma chave SSH).</td></tr>
+        <tr><td><code>estudio-servidor copia</code></td><td>Cópia simples com o rclone agora.</td></tr>
+        <tr><td><code>estudio-servidor estado</code> / <code>logs</code> / <code>reiniciar</code> / <code>versao</code></td><td>Só no nativo. No Docker: <code>docker compose -p estudio ps</code>, <code>logs -f estudio</code> e <code>restart</code>.</td></tr>
+      </table>
+
+      <h2 id="problemas">Problemas comuns</h2>
+      <table>
+        <tr><th>Sintoma</th><th>O que fazer</th></tr>
+        <tr><td>A tela não abre pelo domínio ou pela Tailscale ("Host não aceito.")</td><td>Ponha o endereço exatamente como aparece na barra, com a porta se houver, em <code>ESTUDIO_HOSTS</code> e reinicie.</td></tr>
+        <tr><td>As conversas não começam</td><td>Ajustes → Sistema → Diagnóstico: quase sempre é o login do Claude Code. Rode o <code>claude</code> de novo e faça o <code>/login</code>.</td></tr>
+        <tr><td>Erro de permissão nas pastas (Docker)</td><td><code>sudo chown -R 1000:1000 /srv/estudio</code> (ou a pasta do seu <code>ESTUDIO_PASTA</code>).</td></tr>
+        <tr><td>Render falha por memória</td><td>Confira a memória livre; o compose já reserva 2 GB de memória compartilhada para o Chromium. Em máquinas de 4 GB, renderize um vídeo por vez.</td></tr>
+        <tr><td>O primeiro commit falha com "Author identity unknown"</td><td>Informe o nome e o e-mail em Ajustes → Preferências.</td></tr>
+        <tr><td>"Clonar" falha com permissão negada</td><td>Cadastre a chave pública do servidor no GitHub ou GitLab e clique em "Testar".</td></tr>
+        <tr><td>Cinco senhas erradas</td><td>Espere 15 minutos. Atrás de proxy, sem <code>ESTUDIO_PROXY_CONFIAVEL=1</code> o limite vale para todos juntos.</td></tr>
+      </table>
+
+      <h2 id="seguranca">Segurança</h2>
+      <ul>
+        <li>A porta só abre em <code>127.0.0.1</code>; o acesso de fora é sempre por túnel SSH, Tailscale ou proxy com HTTPS.</li>
+        <li>A senha fica só como hash scrypt, e cada dispositivo tem o próprio token, revogável.</li>
+        <li>O contêiner roda sem privilégios extras (<code>cap_drop: ALL</code>, <code>no-new-privileges</code>) e como usuário comum; o serviço nativo roda como o usuário <code>estudio</code>, sem login.</li>
+        <li>Chaves das APIs ficam em arquivos 600 na pasta de dados e nunca vão no pacote "Levar para um servidor" nem no backup, a não ser que você marque.</li>
+        <li>O Estúdio só busca as atualizações; nada de fora entra no servidor.</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer>
+    <div class="largura">Estúdio, feito pela <a href="https://hallentech.com">Hallen Tech</a>. Pacotes em <a href="https://github.com/hallentech/estudio-releases/releases">github.com/hallentech/estudio-releases</a> · imagem em <a href="https://hub.docker.com/r/hallentech/estudio">hub.docker.com/r/hallentech/estudio</a>.</div>
+  </footer>
+
+  <script>
+    // Botão "copiar" em cada bloco de código (sem os comentários).
+    for (const pre of document.querySelectorAll('pre')) {
+      const b = document.createElement('button');
+      b.className = 'copiar'; b.type = 'button'; b.textContent = 'Copiar';
+      b.addEventListener('click', () => {
+        const c = pre.querySelector('code').cloneNode(true);
+        c.querySelectorAll('.com').forEach((e) => e.remove());
+        const t = c.textContent.split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').trim();
+        navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copiado'; setTimeout(() => (b.textContent = 'Copiar'), 1500); });
+      });
+      pre.appendChild(b);
+    }
+    // Versão e link do pacote do servidor pela release mais nova.
+    fetch('https://api.github.com/repos/hallentech/estudio-releases/releases/latest')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((rel) => {
+        const p = (rel.assets || []).find((a) => /^estudio-servidor-.*-linux\.tar\.gz$/.test(a.name));
+        if (!p) return;
+        const v = p.name.replace(/^estudio-servidor-|-linux\.tar\.gz$/g, '');
+        document.querySelectorAll('.v').forEach((e) => (e.textContent = v));
+        const a = document.getElementById('pacote-servidor');
+        a.href = p.browser_download_url;
+      })
+      .catch(() => {});
+    // Destaca no índice a seção visível.
+    const links = [...document.querySelectorAll('aside a')];
+    const obs = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) links.forEach((l) => l.classList.toggle('ativo', l.getAttribute('href') === '#' + e.target.id));
+    }, {rootMargin: '0px 0px -70% 0px'});
+    document.querySelectorAll('main h2[id]').forEach((h) => obs.observe(h));
+  </script>
+</body>
+</html>
