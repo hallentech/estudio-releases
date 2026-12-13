@@ -21,15 +21,17 @@
       :root { --fundo: #f5f5f7; --painel: #ffffff; --linha: #dfe2e8; --texto: #1d1d1f; --suave: #5f6673; --sobre-marca: #1d1d1f; }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       margin: 0; background: var(--fundo); color: var(--texto);
       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
+      padding-top: 64px; padding-bottom: 48px;
     }
     a { color: inherit; }
     .largura { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
-    header { padding: 18px 0; }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: 64px; display: flex; align-items: center; border-bottom: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 85%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); }
+    header .largura { width: 100%; }
     header .largura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
     .logo img { width: 30px; height: 30px; display: block; }
@@ -75,14 +77,23 @@
     h3.so { font-size: 18px; margin: 28px 0 12px; }
     .instalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; counter-reset: p; }
     code { font: 13.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; padding: 2px 6px; }
-    footer.largura { padding-bottom: 44px; margin-top: 88px; color: var(--suave); font-size: 14px; text-align: center; }
+    footer.final { padding-bottom: 40px; margin-top: 88px; color: var(--suave); font-size: 14px; text-align: center; }
     footer .linha-topo { border-top: 1px solid var(--linha); padding-top: 34px; }
     .feito { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; text-decoration: none; color: var(--suave); }
     .feito img { height: 34px; width: auto; display: block; }
     .feito strong { color: var(--texto); font-weight: 600; font-size: 17px; }
     .feito:hover strong { text-decoration: underline; }
-    footer .pacotes { margin-top: 14px; font-size: 13px; }
-    footer .pacotes a { color: var(--suave); }
+    footer.final .pacotes { margin-top: 14px; font-size: 14px; }
+    footer.final .pacotes a { color: var(--suave); }
+    footer.final .empresa { margin-top: 10px; font-size: 14px; }
+    footer.fixo { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; height: 48px; display: flex; align-items: center; border-top: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 85%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); color: var(--suave); font-size: 13px; }
+    footer.fixo .largura { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; white-space: nowrap; }
+    footer.fixo a { color: var(--suave); }
+    footer.fixo .por { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    footer.fixo .por img { height: 22px; width: auto; display: block; }
+    footer.fixo .por strong { color: var(--texto); font-weight: 600; }
+    footer.fixo .por:hover strong { text-decoration: underline; }
+    footer.fixo .links { overflow: hidden; text-overflow: ellipsis; }
     .destaque { position: relative; }
     .destaque .selo { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 5px 11px; border-radius: 999px; background: linear-gradient(135deg, var(--marca2), var(--marca)); color: #1d1d1f; margin-bottom: 14px; }
     .destaque h2 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em; max-width: 860px; }
@@ -95,6 +106,7 @@
       .tela, .tela.inversa { grid-template-columns: 1fr; gap: 18px; }
       .tela.inversa .texto { order: 0; }
       nav { display: none; }
+      footer.fixo .curto { display: none; }
     }
   </style>
 </head>
@@ -318,10 +330,18 @@
     </section>
   </main>
 
-  <footer class="largura">
+  <footer class="final largura">
     <div class="linha-topo">
-      <a class="feito" href="https://hallentech.com">Feito pela <img src="hallen-tech.png" alt=""><strong>Hallen Tech</strong></a>
+      <a class="feito" href="https://hallentech.com">Estúdio, por <img src="hallen-tech.png" alt=""><strong>Hallen Tech</strong></a>
       <div class="pacotes">Os pacotes de cada versão ficam em <a href="https://github.com/hallentech/estudio-releases/releases">github.com/hallentech/estudio-releases</a>. Servidor: <a href="docs/">guia de instalação e uso</a>.</div>
+      <div class="empresa">Hallen Consultoria Tecnológica Ltda. | CNPJ 45.106.125/0001-39 | Barra Mansa, RJ</div>
+    </div>
+  </footer>
+
+  <footer class="fixo">
+    <div class="largura">
+      <a class="por" href="https://hallentech.com">Estúdio, por <img src="hallen-tech.png" alt=""><strong>Hallen Tech</strong></a>
+      <span class="links"><span class="curto"><a href="docs/">Guia do servidor</a> · <a href="https://github.com/hallentech/estudio-releases/releases">Pacotes no GitHub</a> · </span><a href="#">Voltar ao topo ↑</a></span>
     </div>
   </footer>
 

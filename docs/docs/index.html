@@ -67,9 +67,14 @@
     .aviso b:first-child { display: block; margin-bottom: 2px; }
     .passo { counter-increment: passo; }
     .baixar { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 11px; font-weight: 600; text-decoration: none; background: linear-gradient(135deg, var(--marca2), var(--marca)); color: #1d1d1f; margin: 6px 0 4px; }
-    footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; height: 48px; display: flex; align-items: center; border-top: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 85%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); color: var(--suave); font-size: 13px; text-align: center; }
-    footer .largura { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    footer a { color: var(--suave); }
+    footer.fixo { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; height: 48px; display: flex; align-items: center; border-top: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 85%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); color: var(--suave); font-size: 13px; }
+    footer.fixo .largura { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; white-space: nowrap; }
+    footer.fixo a { color: var(--suave); }
+    footer.fixo .por { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    footer.fixo .por img { height: 22px; width: auto; display: block; }
+    footer.fixo .por strong { color: var(--texto); font-weight: 600; }
+    footer.fixo .por:hover strong { text-decoration: underline; }
+    footer.fixo .links { overflow: hidden; text-overflow: ellipsis; }
     @media (max-width: 900px) {
       .corpo { grid-template-columns: 1fr; gap: 0; }
       aside { position: static; max-height: none; margin-bottom: 18px; }
@@ -343,8 +348,11 @@ sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minu
     </main>
   </div>
 
-  <footer>
-    <div class="largura">Estúdio, feito pela <a href="https://hallentech.com">Hallen Tech</a>. <span class="curto">Pacotes em <a href="https://github.com/hallentech/estudio-releases/releases">GitHub</a> · imagem no <a href="https://hub.docker.com/r/hallentech/estudio">Docker Hub</a> · </span><a href="#">Voltar ao topo ↑</a></div>
+  <footer class="fixo">
+    <div class="largura">
+      <a class="por" href="https://hallentech.com">Estúdio, por <img src="../hallen-tech.png" alt=""><strong>Hallen Tech</strong></a>
+      <span class="links"><span class="curto">Pacotes no <a href="https://github.com/hallentech/estudio-releases/releases">GitHub</a> · imagem no <a href="https://hub.docker.com/r/hallentech/estudio">Docker Hub</a> · </span><a href="#">Voltar ao topo ↑</a></span>
+    </div>
   </footer>
 
   <script>
