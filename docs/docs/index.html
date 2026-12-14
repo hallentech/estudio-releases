@@ -344,6 +344,7 @@ sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minu
         <li>O contêiner roda sem privilégios extras (<code>cap_drop: ALL</code>, <code>no-new-privileges</code>) e como usuário comum; o serviço nativo roda como o usuário <code>estudio</code>, sem login.</li>
         <li>Chaves das APIs ficam em arquivos 600 na pasta de dados e nunca vão no pacote "Levar para um servidor" nem no backup, a não ser que você marque.</li>
         <li>O Estúdio só busca as atualizações; nada de fora entra no servidor.</li>
+        <li>A partir da 0.20.0, o servidor manda uma contagem anônima de uso (um código sorteado na instalação, a versão, o sistema e o tipo, no máximo uma vez por dia; nada de dados da máquina, e o IP não é guardado). Desligue em Ajustes → Preferências ou com <code>ESTUDIO_TELEMETRIA=0</code>.</li>
       </ul>
     </main>
   </div>
