@@ -94,6 +94,8 @@
     footer.fixo .por strong { color: var(--texto); font-weight: 600; }
     footer.fixo .por:hover strong { text-decoration: underline; }
     footer.fixo .links { overflow: hidden; text-overflow: ellipsis; }
+    .celulares { display: flex; gap: 16px; justify-content: center; }
+    .tela .celulares img { width: auto; max-width: calc(50% - 8px); max-height: 640px; }
     .destaque { position: relative; }
     .destaque .selo { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 5px 11px; border-radius: 999px; background: linear-gradient(135deg, var(--marca2), var(--marca)); color: #1d1d1f; margin-bottom: 14px; }
     .destaque h2 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em; max-width: 860px; }
@@ -243,13 +245,13 @@
       <h2>Feito para quem produz</h2>
 
       <div class="tela">
-        <div class="texto"><h3>Painel de cada projeto</h3><p>Produções, conversas e o que está esperando por você, projeto por projeto, numa janela de Mac de verdade: barra de menus, ⌘K para buscar e tema claro ou escuro conforme o sistema.</p></div>
-        <img src="telas/painel.png" alt="Painel do projeto com produções e conversas recentes" loading="lazy">
+        <div class="texto"><h3>Painel de cada projeto</h3><p>As conversas recentes, o gasto do projeto e cada produção numa linha, com a etapa em que está: um clique abre a produção. Barra de menus, ⌘K para buscar e tema claro ou escuro conforme o sistema.</p></div>
+        <img src="telas/painel.png" alt="Painel do projeto Receitas da Ana com as conversas recentes, o gasto registrado e quatro produções, cada uma com a etapa (próximo: roteiro, narração, envio ou enviado) e o botão Abrir" loading="lazy">
       </div>
 
       <div class="tela inversa">
-        <div class="texto"><h3>Novo pedido</h3><p>Tipo, destino, quando publicar, narração (voz clonada, áudio do próprio vídeo ou sem narração), a ferramenta de vídeo (Remotion ou HyperFrames) e o motor de IA de cada pedido. Os vídeos brutos e a música entram arrastando do Finder, e um vídeo longo vira cortes curtos.</p></div>
-        <img src="telas/novo-pedido.png" alt="Formulário do novo pedido com tipo, destino, narração, motor e material" loading="lazy">
+        <div class="texto"><h3>Novo pedido</h3><p>Comece escrevendo o que você quer. Os vídeos brutos e a música entram arrastando do Finder, e as opções ficam num bloco com o resumo do que vale: tipo, destino, quando publicar, narração (voz clonada, áudio do próprio vídeo ou sem narração), a ferramenta de vídeo (Remotion ou HyperFrames) e o motor de IA. Um vídeo longo também vira cortes curtos.</p></div>
+        <img src="telas/novo-pedido.png" alt="Novo pedido com o texto do pedido no topo, o material (vídeos brutos e música) e o bloco Opções do pedido recolhido, com o resumo Corte, Instagram, Áudio do vídeo gravado, Remotion e Claude Code" loading="lazy">
       </div>
 
       <div class="tela">
@@ -285,6 +287,24 @@
       <div class="tela">
         <div class="texto"><h3>Revisão: tudo o que espera por você, numa tela</h3><p>Vídeos, thumbnails e prévias de todos os projetos lado a lado. Aprove um por um ou marque vários e aprove de uma vez; peça ajuste com um comentário ali mesmo. O que pede escolha item a item abre na conversa.</p></div>
         <img src="telas/revisao.png" alt="Tela de revisão com quatro aprovações de três projetos, duas marcadas para aprovar em lote" loading="lazy">
+      </div>
+
+      <div class="tela inversa">
+        <div class="texto"><h3>Configuração dentro do projeto</h3><p>"Configurar projeto" abre do Painel ou da barra lateral. O que você mudou fica marcado na aba, e uma barra avisa que há alterações não gravadas, com Gravar e Descartar; sair da tela sem gravar pergunta antes. O que é técnico, como expressões, portas, pastas e comandos liberados, fica recolhido em "Avançado".</p></div>
+        <img src="telas/configurar-projeto.png" alt="Configurar projeto, aba Geral com um ponto de alteração, o nome curto editado, o bloco Avançado recolhido e a barra Alterações não gravadas com Descartar e Gravar" loading="lazy">
+      </div>
+
+      <div class="tela">
+        <div class="texto"><h3>Fechamento de cada etapa</h3><p>Diga o que o Estúdio faz quando você aprova uma etapa, encerra a produção ou publica: commit, atualizar o CLAUDE.md ou a memória do Claude, gastos, backup, push ou um comando do projeto. Arraste os itens pela alça para mudar a ordem (com mouse, toque ou teclado), marque as etapas em que cada um roda e desfaça uma remoção. Projeto sem fechamento começa com sugestões prontas.</p></div>
+        <img src="telas/fechamento.png" alt="Aba Fechamento com três itens numerados e alça para arrastar: Commit ao encerrar a produção, Atualizar o CLAUDE.md em todas as etapas e depois de publicada, e Gastos na narração" loading="lazy">
+      </div>
+
+      <div class="tela inversa">
+        <div class="texto"><h3>Também no celular</h3><p>Com o Estúdio no servidor, abra pelo navegador do celular ou, com HTTPS, instale como app na tela inicial. A tela se ajusta: barra embaixo com Painel, Conversas, Novo pedido e Revisão, menu lateral com todos os projetos, abas que rolam de lado e listas que abrem o detalhe.</p></div>
+        <div class="celulares">
+          <img src="telas/celular-painel.png" alt="Painel no celular com os cartões de produções, conversas e gasto, as conversas recentes e a barra inferior com Painel, Conversas, Novo pedido, Revisão e Menu" loading="lazy">
+          <img src="telas/celular-menu.png" alt="Menu lateral no celular com os projetos, as telas do projeto e as de todos os projetos, até Ajustes" loading="lazy">
+        </div>
       </div>
     </section>
 
