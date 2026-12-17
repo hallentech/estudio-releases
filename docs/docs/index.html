@@ -106,6 +106,7 @@
       <a href="#mcp">MCP de outra máquina</a>
       <a href="#backup">Backup</a>
       <a href="#gastos">Gastos somados</a>
+      <a href="#arquivos">Arquivos e git</a>
       <a href="#uso">No dia a dia</a>
       <a href="#atualizar">Atualizar e voltar</a>
       <a href="#comandos">Comandos</a>
@@ -292,9 +293,21 @@ estudio.seudominio.com {
       </ol>
       <p>Os gastos do Claude e do ElevenLabs dos dois lados passam a aparecer juntos, sem contar a mesma mensagem duas vezes.</p>
 
+      <h2 id="arquivos">Arquivos e git dos projetos</h2>
+      <p>A partir da 0.25.0, cada projeto tem a tela <b>Arquivos</b> (menu do projeto, ou o botão Arquivos na produção), com a aba <b>Git</b>. No servidor, os arquivos e o git são os da VPS.</p>
+      <ul>
+        <li><b>Envios grandes:</b> arquivos e pastas sobem em partes de 32 MB, abaixo do limite de 100 MB por requisição do Cloudflare, e retomam depois de queda. O mesmo vale para os anexos da conversa.</li>
+        <li><b>Pull e push:</b> usam a chave SSH do servidor (Ajustes → Acessos → Git, a mesma de "Clonar") e os logins do <code>gh</code>/<code>glab</code>; o git nunca pede senha no terminal. Sem permissão, a tela mostra o erro e aponta para essa chave. Nome e e-mail dos commits em Ajustes → Preferências.</li>
+        <li><b>Lixeira:</b> no servidor, o que é apagado vai para <code>&lt;dados&gt;/lixeira-arquivos</code> (no Docker, dentro do volume de dados), com "Restaurar" na tela, e é apagado de vez depois de 30 dias.</li>
+        <li><b>Trava:</b> enquanto uma conversa ou um render trabalha no projeto, commit, pull, push, troca de branch, merge e stash perguntam antes ("Fazer mesmo assim").</li>
+        <li><b>Registro:</b> cada mudança (editar, mover, apagar, enviar, baixar, revelar um segredo, cada comando do git) fica em <code>&lt;dados&gt;/registros/arquivos.jsonl</code>, com o dispositivo que fez e a hora.</li>
+        <li><b>Limites:</b> o gerenciador não sai da pasta do projeto (links que apontam para fora e a pasta <code>.git</code> ficam fechados), e arquivos de segredo (<code>.env</code>, chaves, tokens) abrem mascarados.</li>
+      </ul>
+
       <h2 id="uso">No dia a dia</h2>
       <ul>
         <li><b>Arquivos:</b> pela tela, vídeos e músicas sobem em partes de 32 MB (até 50 GB por arquivo), e o envio continua de onde parou se a rede cair. No app conectado, use "Escolher…" (arrastar do Finder só vale no Estúdio local). Cada prévia tem o link "Baixar".</li>
+        <li><b>Anexos na conversa:</b> pelo clipe, arrastando ou colando um print. Ficam em <code>.estudio/anexos/</code> dentro do projeto, fora do git; a IA vê as imagens na própria mensagem.</li>
         <li><b>Prévias:</b> "Abrir no Remotion Studio" e "Abrir no HyperFrames" funcionam de fora, sempre atrás do login do Estúdio.</li>
         <li><b>Avisos:</b> o navegador mostra a notificação quando a aba não está em foco (pede permissão; precisa de HTTPS ou <code>127.0.0.1</code>). O app conectado usa os avisos do sistema, e o Telegram leva tudo ao celular.</li>
         <li><b>Links dos portões:</b> abrem em abas novas do navegador de quem está olhando; permita pop-ups do endereço.</li>
@@ -334,6 +347,7 @@ sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minu
         <tr><td>Render falha por memória</td><td>Confira a memória livre; o compose já reserva 2 GB de memória compartilhada para o Chromium. Em máquinas de 4 GB, renderize um vídeo por vez.</td></tr>
         <tr><td>O primeiro commit falha com "Author identity unknown"</td><td>Informe o nome e o e-mail em Ajustes → Preferências.</td></tr>
         <tr><td>"Clonar" falha com permissão negada</td><td>Cadastre a chave pública do servidor no GitHub ou GitLab e clique em "Testar".</td></tr>
+        <tr><td>Push ou pull recusado por permissão na tela Arquivos → Git</td><td>A chave SSH do servidor precisa ter escrita no repositório (no GitHub, "Allow write access" na deploy key). Teste em Ajustes → Acessos → Git.</td></tr>
         <tr><td>Cinco senhas erradas</td><td>Espere 15 minutos. Atrás de proxy, sem <code>ESTUDIO_PROXY_CONFIAVEL=1</code> o limite vale para todos juntos.</td></tr>
       </table>
 

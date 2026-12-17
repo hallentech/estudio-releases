@@ -116,7 +116,7 @@
   <header>
     <div class="largura">
       <a class="logo" href="#"><img src="icone.png" alt="">Estúdio</a>
-      <nav><a href="#celular">Celular</a><a href="#backup">Backup</a><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a><a href="docs/">Guia do servidor</a></nav>
+      <nav><a href="#celular">Celular</a><a href="#backup">Backup</a><a href="#arquivos">Arquivos</a><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a><a href="docs/">Guia do servidor</a></nav>
     </div>
   </header>
 
@@ -171,6 +171,21 @@
         <div class="cartao"><div class="n">2</div><h3>Monte a rotina</h3><p>O que guardar, quando e por quanto tempo: a cada N horas, todo dia ou em dias da semana, com retenção de diárias, semanais e mensais. Renders, vídeos brutos e chaves ficam de fora, a não ser que você marque.</p></div>
         <div class="cartao"><div class="n">3</div><h3>Sem atrapalhar</h3><p>A rotina espera o Estúdio terminar o que está fazendo, roda quando o computador volta se estava desligado e confere o repositório toda semana.</p></div>
         <div class="cartao"><div class="n">4</div><h3>Restaure sem medo</h3><p>Navegue pelas fotografias e traga tudo ou só uma pasta, sempre para uma pasta nova, nunca por cima do que existe. Funciona igual no app e no servidor.</p></div>
+      </div>
+    </section>
+
+    <section id="arquivos" class="largura destaque">
+      <h2>Arquivos e git de cada projeto: <span>sem sair do Estúdio.</span></h2>
+      <p class="sub">Cada projeto tem o próprio gerenciador de arquivos: navegue pelas pastas, abra imagens, vídeos, áudios, PDFs e roteiros, edite com cores de código e ⌘S, envie e baixe arquivos e pastas. Na aba Git, veja o que mudou, faça o commit, o pull e o push, e cuide dos branches. Funciona igual no app, no navegador, no celular e no servidor.</p>
+      <div class="moldura">
+        <div class="barra"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
+        <img src="telas/arquivos.png" alt="Tela Arquivos do projeto Receitas da Ana: o caminho video, publicar, ep12-bolo-de-cenoura, a lista com o roteiro selecionado e o roteiro aberto no editor, com uma linha nova ainda não salva" loading="lazy">
+      </div>
+      <div class="passos">
+        <div class="cartao"><div class="n">1</div><h3>Veja e edite</h3><p>Imagem, vídeo, áudio e PDF abrem na hora; Markdown aparece formatado e vira editor num clique. Se uma conversa da IA mudou o arquivo enquanto você editava, o Estúdio pergunta qual versão fica.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Organize sem medo</h3><p>Crie, renomeie, arraste para mover e duplique. Apagar manda para a lixeira (a do sistema no Mac, a do Estúdio no servidor, com restaurar por 30 dias). Arquivos de chaves e senhas abrem mascarados.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>Envie e baixe</h3><p>Arraste arquivos e pastas inteiras para dentro, de qualquer tamanho: no servidor sobem em partes e retomam se a conexão cair. Baixe um arquivo ou a pasta toda em .zip.</p></div>
+        <div class="cartao"><div class="n">4</div><h3>Git com rede de proteção</h3><p>Diff em linha ou lado a lado, stage, commit, pull, push, branches, merge, histórico com reverter e stash. Se uma conversa ou um render estiver usando o projeto, o Estúdio avisa antes e deixa você decidir.</p></div>
       </div>
     </section>
 
@@ -262,6 +277,16 @@
       <div class="tela inversa">
         <div class="texto"><h3>A conversa com a IA</h3><p>Cada pedido vira uma conversa: o que a IA fez, as decisões de cada etapa e o que vem em seguida. Peça ajustes a qualquer momento, também de dentro da produção.</p></div>
         <img src="telas/conversa.png" alt="Conversa da produção com o pedido, a aprovação dos cortes e a próxima etapa" loading="lazy">
+      </div>
+
+      <div class="tela">
+        <div class="texto"><h3>Mande arquivos na conversa</h3><p>Anexe imagens, vídeos, PDFs e o que mais precisar pelo clipe, arrastando para a mensagem ou colando um print. A IA vê as imagens na própria mensagem e abre os outros arquivos pela pasta do projeto, que fica fora do git.</p></div>
+        <img src="telas/conversa-anexos.png" alt="Conversa Capa do episódio 12 com uma mensagem que leva uma imagem em miniatura e um PDF anexados, e a resposta da IA usando as cores da imagem" loading="lazy">
+      </div>
+
+      <div class="tela inversa">
+        <div class="texto"><h3>O git do projeto, sem terminal</h3><p>O que mudou desde o último commit, com o diff de cada arquivo. Marque o que vai no commit, escreva a mensagem e mande, com push junto se quiser. Pull, branches, histórico e stash ficam nas abas ao lado.</p></div>
+        <img src="telas/arquivos-git.png" alt="Aba Git do projeto Receitas da Ana com dois arquivos mudados, o diff do roteiro com a linha nova 1 pitada de sal e a mensagem do commit preenchida" loading="lazy">
       </div>
 
       <div class="tela">
