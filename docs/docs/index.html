@@ -298,6 +298,7 @@ estudio.seudominio.com {
       <p>A partir da 0.25.0, cada projeto tem a tela <b>Arquivos</b> (menu do projeto, ou o botão Arquivos na produção), com a aba <b>Git</b>. No servidor, os arquivos e o git são os da VPS.</p>
       <ul>
         <li><b>Envios grandes:</b> arquivos e pastas sobem em partes de 32 MB, abaixo do limite de 100 MB por requisição do Cloudflare, e retomam depois de queda. O mesmo vale para os anexos da conversa.</li>
+        <li><b>Antes e depois:</b> na aba Git, imagens, vídeos e áudios mudados aparecem lado a lado com a versão do último commit (ou do stage), e as imagens também com um deslizador. Vídeos têm "Tocar juntos".</li>
         <li><b>Pull e push:</b> usam a chave SSH do servidor (Ajustes → Acessos → Git, a mesma de "Clonar") e os logins do <code>gh</code>/<code>glab</code>; o git nunca pede senha no terminal. Sem permissão, a tela mostra o erro e aponta para essa chave. Nome e e-mail dos commits em Ajustes → Preferências.</li>
         <li><b>Lixeira:</b> no servidor, o que é apagado vai para <code>&lt;dados&gt;/lixeira-arquivos</code> (no Docker, dentro do volume de dados), com "Restaurar" na tela, e é apagado de vez depois de 30 dias.</li>
         <li><b>Trava:</b> enquanto uma conversa ou um render trabalha no projeto, commit, pull, push, troca de branch, merge e stash perguntam antes ("Fazer mesmo assim").</li>
@@ -306,12 +307,13 @@ estudio.seudominio.com {
       </ul>
 
       <h2 id="render-computador">Renderizar no seu computador</h2>
-      <p>Com o app do Estúdio aberto num Mac ou num Linux e conectado ao servidor, os renders das conversas do servidor podem rodar nesse computador, com os núcleos e a GPU dele. Ele copia o projeto (só o que mudou), roda o mesmo comando e devolve os arquivos ao servidor, no mesmo lugar. Escolha em Ajustes → Preferências → <b>Onde renderizar</b>, ou só para uma conversa, no rodapé dela.</p>
+      <p>Com o app do Estúdio aberto num Mac, num Linux ou num Windows e conectado ao servidor, os renders das conversas do servidor podem rodar nesse computador, com os núcleos e a GPU dele. Ele copia o projeto (só o que mudou), roda o mesmo comando e devolve os arquivos ao servidor, no mesmo lugar. Escolha em Ajustes → Preferências → <b>Onde renderizar</b>, ou só para uma conversa, no rodapé dela.</p>
       <ul>
         <li><b>Testar:</b> ao lado de cada computador conectado. Manda um render de mentira de ponta a ponta (copia um arquivo, roda um comando numa pasta com espaço no nome, confere node, npx e ffmpeg, devolve o arquivo) e diz em segundos se ele está pronto.</li>
         <li><b>Volta ao servidor:</b> se o render falhar por causa do computador (ele desconectou, faltou um programa, a cópia ou a instalação falhou), o mesmo render roda sozinho no servidor e a conversa recebe o aviso. O computador fica fora dos renders por 30 minutos, ou até um Testar passar. Um erro do próprio vídeo não volta, porque daria o mesmo erro no servidor.</li>
         <li><b>Sem dormir:</b> o computador não dorme enquanto renderiza. A pasta de trabalho do projeto nele nunca é alterada: a cópia fica numa pasta própria do Estúdio.</li>
-        <li><b>Windows:</b> ainda não recebe renders.</li>
+        <li><b>Comando do seu computador:</b> o comando é montado para o computador que renderiza, com as pastas dele (mesmo com espaço ou acento no nome); o que já vinha com aspas, <code>&amp;&amp;</code> ou <code>|</code> continua igual.</li>
+        <li><b>Windows:</b> renderiza com o bash do <a href="https://git-scm.com">Git for Windows</a>. Sem o Git instalado, a lista mostra "falta o Git for Windows" e o render fica no servidor.</li>
       </ul>
 
       <h2 id="uso">No dia a dia</h2>
