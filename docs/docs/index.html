@@ -147,7 +147,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/saida" hallentech/estudio e
 sh configurar.sh</code></pre>
       <p>O <code>estudio-kit</code> grava na pasta o <code>docker-compose.yml</code>, o <code>env.exemplo</code>, o README e os scripts. O <code>configurar.sh</code>:</p>
       <ol>
-        <li>pergunta a pasta dos dados (padrão <code>/srv/estudio</code>), a versão (<code>latest</code>, <code>staging</code> ou uma fixa, como <code>0.16.0</code>), a porta (padrão <code>4317</code>) e os endereços de acesso;</li>
+        <li>pergunta a pasta dos dados (padrão <code>/srv/estudio</code>), a versão (<code>latest</code>, <code>staging</code> ou uma fixa, como <code>0.26.0</code>), a porta (padrão <code>4317</code>) e os endereços de acesso;</li>
         <li>cria as pastas com o dono certo (uid 1000) e o <code>.env</code>;</li>
         <li>sobe o contêiner, que instala o Claude Code na primeira subida pelo instalador oficial;</li>
         <li>pede a senha do Estúdio (mínimo de 10 caracteres);</li>
@@ -190,9 +190,9 @@ docker compose -p estudio exec -it estudio claude          <span class="com"># /
 
       <h2 id="linux">Instalar no Linux com systemd (sem Docker)</h2>
       <h3>1. Baixe o pacote do servidor</h3>
-      <a class="baixar" id="pacote-servidor" href="https://github.com/hallentech/estudio-releases/releases/latest">Pacote do servidor <span class="v">0.16.0</span> (.tar.gz)</a>
+      <a class="baixar" id="pacote-servidor" href="https://github.com/hallentech/estudio-releases/releases/latest">Pacote do servidor <span class="v">0.26.0</span> (.tar.gz)</a>
       <p>Ou direto na VPS, conferindo o SHA-256:</p>
-      <pre><code>V=<span class="v">0.16.0</span>
+      <pre><code>V=<span class="v">0.26.0</span>
 U=https://github.com/hallentech/estudio-releases/releases/download/v$V
 curl -fLO "$U/estudio-servidor-$V-linux.tar.gz" -fLO "$U/estudio-servidor-$V-linux.tar.gz.sha256"
 sha256sum -c "estudio-servidor-$V-linux.tar.gz.sha256"

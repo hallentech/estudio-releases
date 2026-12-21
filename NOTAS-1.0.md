@@ -4,11 +4,19 @@ O Estúdio é o app da Hallen Tech para produzir vídeos com inteligência artif
 
 ## O que o Estúdio faz
 
+### Início
+- O Estúdio abre numa tela com todos os projetos: o que precisa de você, as conversas trabalhando agora, as próximas publicações, cada projeto com as produções e a etapa, e os números do mês.
+
 ### Pedido e portões de aprovação
 - Cada pedido vira uma conversa com a IA, ligada a uma produção do projeto; peça ajustes a qualquer momento.
 - Portões com o material na tela: lista item a item (fica ou sai, com o motivo, e aviso de item repetido de outro vídeo), perguntas do roteiro com opções para clicar, amostras de pronúncia, narração, cortes tomada por tomada e vídeo final.
 - Revisão: tudo o que espera por você, de todos os projetos, numa tela, com aprovação em lote.
 - Pedidos salvos com variáveis, @ para consultar outro projeto, fila com prioridade, pausa e limite por projeto.
+- Anexos na conversa: imagens, vídeos, PDFs e outros arquivos pelo clipe, arrastando ou colando um print.
+
+### Arquivos e git de cada projeto
+- Um gerenciador de arquivos por projeto: ver, editar, criar, renomear, mover, enviar e baixar (pasta inteira em .zip), com lixeira própria.
+- Git sem terminal: o que mudou, o diff de cada arquivo, commit com push, pull, branches, histórico e stash; o que pode perder trabalho pede confirmação.
 
 ### Narração
 - Voz clonada do ElevenLabs, áudio do próprio vídeo gravado ou sem narração, escolhido por pedido.
@@ -18,6 +26,8 @@ O Estúdio é o app da Hallen Tech para produzir vídeos com inteligência artif
 ### Montagem: Remotion ou HyperFrames
 - A ferramenta de vídeo vale por projeto, por tipo de pedido ou no próprio pedido; o preview do HyperFrames abre dentro do app.
 - Galeria 3D: peças animadas em Three.js pedidas por texto, aprovadas pela prévia e usadas em qualquer projeto, com a lista de onde cada uma é usada.
+- HyperFrames é o padrão para projetos novos; o render mostra o desempenho e pode usar a GPU.
+- Avatar do HeyGen: a IA pede um trecho com o avatar da conta ou com uma foto animada; cada pedido passa por um portão com o custo antes de gastar, e o fundo verde sai recortado.
 
 ### Cortes
 - De uma live, aula ou podcast longo, a IA transcreve e propõe cortes curtos com gancho, avisando se aparece dado pessoal. Cada corte é aprovado antes da montagem; o original não é alterado.
@@ -37,6 +47,8 @@ O Estúdio é o app da Hallen Tech para produzir vídeos com inteligência artif
 - Portões pelo Telegram, com os botões de aprovar, pedir ajuste, escolher itens e pronúncias.
 - No navegador do celular, a tela se ajusta; com HTTPS, dá para instalar como app na tela inicial.
 - Chaves do MCP por lugar (completa ou só leitura), revogáveis.
+- Render no seu computador: com o Estúdio no servidor, o render pode rodar no Mac conectado, sem deixar o Mac dormir. O botão Testar confere o Mac antes; se o render falhar por causa do computador, ele volta sozinho para o servidor e o Mac fica fora dos renders por 30 minutos.
+- Links públicos temporários para mandar um arquivo ao Postiz direto do servidor.
 
 ### Backup
 - Destinos em disco, SFTP, rsync, Amazon S3, Cloudflare R2, Google Cloud Storage, Google Drive e OneDrive, cifrados pelo restic, com rotinas, retenção e restauração para uma pasta nova. Igual no app e no servidor.
@@ -46,7 +58,7 @@ O Estúdio é o app da Hallen Tech para produzir vídeos com inteligência artif
 
 ## O que mudou desde a 0.20
 
-Uma revisão da interface inteira, no computador e no celular.
+Uma revisão da interface inteira, no computador e no celular, e as novidades da 0.22 à 0.26: Início, Arquivos e git, anexos na conversa, avatar do HeyGen e render no seu computador (descritos acima).
 
 **Configuração do projeto**
 - "Configurar projeto" abre do Painel ou da barra lateral, só com o projeto atual. Ajustes → Projetos continua listando e adicionando projetos.
@@ -72,3 +84,4 @@ Uma revisão da interface inteira, no computador e no celular.
 **Outros ajustes**
 - Preferências sem o campo da pasta passando da borda e com as colunas alinhadas.
 - Acessos com um estado só por serviço, "Tentar de novo" quando não há conexão, textos longos encurtados com "Saiba mais" e "Gravar as vozes" desligado até escolher uma voz.
+- Telas vazias (Agenda, Comentários, Desempenho, Galeria 3D, Marcas, Avatares) dizem o que falta e trazem o botão do próximo passo.
