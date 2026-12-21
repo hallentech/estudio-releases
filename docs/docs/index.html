@@ -107,6 +107,7 @@
       <a href="#backup">Backup</a>
       <a href="#gastos">Gastos somados</a>
       <a href="#arquivos">Arquivos e git</a>
+      <a href="#render-computador">Renderizar no seu computador</a>
       <a href="#uso">No dia a dia</a>
       <a href="#atualizar">Atualizar e voltar</a>
       <a href="#comandos">Comandos</a>
@@ -302,6 +303,15 @@ estudio.seudominio.com {
         <li><b>Trava:</b> enquanto uma conversa ou um render trabalha no projeto, commit, pull, push, troca de branch, merge e stash perguntam antes ("Fazer mesmo assim").</li>
         <li><b>Registro:</b> cada mudança (editar, mover, apagar, enviar, baixar, revelar um segredo, cada comando do git) fica em <code>&lt;dados&gt;/registros/arquivos.jsonl</code>, com o dispositivo que fez e a hora.</li>
         <li><b>Limites:</b> o gerenciador não sai da pasta do projeto (links que apontam para fora e a pasta <code>.git</code> ficam fechados), e arquivos de segredo (<code>.env</code>, chaves, tokens) abrem mascarados.</li>
+      </ul>
+
+      <h2 id="render-computador">Renderizar no seu computador</h2>
+      <p>Com o app do Estúdio aberto num Mac ou num Linux e conectado ao servidor, os renders das conversas do servidor podem rodar nesse computador, com os núcleos e a GPU dele. Ele copia o projeto (só o que mudou), roda o mesmo comando e devolve os arquivos ao servidor, no mesmo lugar. Escolha em Ajustes → Preferências → <b>Onde renderizar</b>, ou só para uma conversa, no rodapé dela.</p>
+      <ul>
+        <li><b>Testar:</b> ao lado de cada computador conectado. Manda um render de mentira de ponta a ponta (copia um arquivo, roda um comando numa pasta com espaço no nome, confere node, npx e ffmpeg, devolve o arquivo) e diz em segundos se ele está pronto.</li>
+        <li><b>Volta ao servidor:</b> se o render falhar por causa do computador (ele desconectou, faltou um programa, a cópia ou a instalação falhou), o mesmo render roda sozinho no servidor e a conversa recebe o aviso. O computador fica fora dos renders por 30 minutos, ou até um Testar passar. Um erro do próprio vídeo não volta, porque daria o mesmo erro no servidor.</li>
+        <li><b>Sem dormir:</b> o computador não dorme enquanto renderiza. A pasta de trabalho do projeto nele nunca é alterada: a cópia fica numa pasta própria do Estúdio.</li>
+        <li><b>Windows:</b> ainda não recebe renders.</li>
       </ul>
 
       <h2 id="uso">No dia a dia</h2>
