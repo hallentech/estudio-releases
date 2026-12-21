@@ -1,4 +1,4 @@
-# Estúdio 1.0 (rascunho das notas)
+# Estúdio 1.0
 
 O Estúdio é o app da Hallen Tech para produzir vídeos com inteligência artificial, no Mac, no Windows e no Linux, ou num servidor. Você escreve o pedido, a IA (Claude Code ou Abacus, com a sua conta) faz o trabalho no repositório do projeto e para nas etapas que importam para você aprovar. Os arquivos ficam no seu computador ou no seu servidor.
 
