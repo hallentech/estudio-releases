@@ -5,11 +5,11 @@
 # Estúdio
 
 **Peça o vídeo, aprove cada etapa e receba pronto.**
-App de Mac da Hallen Tech para produzir vídeos com inteligência artificial, do material gravado ao corte final.
+App da Hallen Tech para produzir vídeos com inteligência artificial, do material gravado ao corte final.
 
 [**Baixar a versão mais nova**](https://github.com/hallentech/estudio-releases/releases/latest)
 
-Para Mac com Apple Silicon ou Intel
+Para Mac, Windows e Linux, e também em servidor · [Site](https://estudio.hallentech.com) · [Guia do servidor](https://estudio.hallentech.com/docs/)
 
 <img src="docs/telas/portao-cortes.png" alt="Aprovação dos cortes tomada por tomada, com o player do trecho e o ajuste de início e fim" width="900">
 
@@ -18,27 +18,34 @@ Para Mac com Apple Silicon ou Intel
 ## O que é
 
 O Estúdio junta, numa janela só, tudo o que acontece numa produção de vídeo feita com IA. Você escreve o pedido
-("corte de 30 s da receita de bolo para o Reels"), solta os vídeos gravados e a música, e a IA trabalha no seu Mac:
+("corte de 30 s da receita de bolo para o Reels"), solta os vídeos gravados e a música, e a IA trabalha no seu computador:
 transcreve, escolhe as tomadas, corta, monta, coloca a música por baixo da fala e legenda. Em cada etapa importante
 ela para e espera a sua aprovação, com o material na tela para você conferir.
 
 A IA roda pelo **Claude Code** ou pelo **Abacus**, com a sua própria conta. Os vídeos, os projetos e as conversas
-ficam no seu Mac.
+ficam no seu computador ou no seu servidor.
 
 ## Por dentro
 
+### Decidir: tudo o que espera por você
+
+A lista de um lado e a aprovação completa do outro, de todos os projetos. Dá para comentar num ponto do vídeo: a IA
+recebe o instante, o texto e a imagem.
+
+<img src="docs/telas/decidir.png" alt="Tela Decidir com três aprovações na lista e, ao lado, o corte final com o player e os botões Aprovar e Pedir ajuste" width="900">
+
 ### Painel de cada projeto
 
-Produções, conversas e o que está esperando por você, projeto por projeto.
+Conversas, custo e cada produção com a etapa em que está.
 
-<img src="docs/telas/painel.png" alt="Painel do projeto com produções e conversas recentes" width="900">
+<img src="docs/telas/painel.png" alt="Painel do projeto com os totais e a lista de produções, cada uma com a etapa" width="900">
 
 ### Novo pedido
 
-Tipo, destino, quando publicar, narração (voz clonada, áudio do próprio vídeo ou sem narração) e o motor de IA de cada
-pedido. Os vídeos brutos e a música entram arrastando do Finder.
+Escreva o que você quer e envie. Tipo, destino, narração (voz clonada, áudio do próprio vídeo ou sem narração),
+ferramenta de vídeo e motor de IA ficam recolhidos em "Opções do pedido". Os vídeos brutos e a música entram arrastando.
 
-<img src="docs/telas/novo-pedido.png" alt="Formulário do novo pedido com tipo, destino, narração, motor e material" width="900">
+<img src="docs/telas/novo-pedido.png" alt="Novo pedido com o texto e o bloco Opções do pedido recolhido" width="900">
 
 <p align="center"><img src="docs/telas/material.png" alt="Área para soltar os vídeos brutos e a música do pedido" width="520"></p>
 
@@ -62,21 +69,31 @@ Dá para pedir ajustes a qualquer momento, também de dentro da produção.
 ## Destaques
 
 - **Primeira abertura guiada:** seu nome, a pasta dos projetos, o motor de IA (com a situação do login) e as
-  ferramentas do Mac, e o primeiro projeto já pronto a partir do modelo "Cortes e montagens".
+  ferramentas do computador, e o primeiro projeto já pronto a partir do modelo "Cortes e montagens".
 - **Etapas com aprovação:** cortes, narração e vídeo final esperam o seu OK, mesmo com o app fechado no meio.
-- **Avisos do macOS:** quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.
-- **Barra de menus do Mac, ⌘K para buscar e fazer** e tema claro ou escuro conforme o sistema.
+- **Avisos do sistema e no Telegram:** quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.
+- **⌘K para buscar e fazer** e tema claro ou escuro conforme o sistema.
 - **@ para citar outro projeto** no pedido, para a IA consultar materiais de lá sem misturar as regras.
 - **Gastos por produção:** o custo de cada vídeo, somando a IA e a voz.
+- **Aviso de queda:** quando um vídeo fica com menos da metade do normal para o formato, o Estúdio avisa.
+- **Mensagem do WhatsApp pronta** quando o vídeo sai, para copiar ou abrir; quem envia é você.
+- **Pendências depois de publicar:** monetização, comentário fixado e teste A/B, com o link da página certa.
+- **Editor do HyperFrames** dentro do app, para o vídeo, os shorts e as thumbnails.
 
 ## Instalar
 
-1. Baixe o `.dmg` da [versão mais nova](https://github.com/hallentech/estudio-releases/releases/latest).
-2. Abra o `.dmg` e arraste o **Estúdio** para **Aplicativos**.
-3. Abra o Estúdio. Ele é assinado com o Developer ID da Hallen Tech e notarizado pela Apple: abre direto, sem aviso
-   de app desconhecido.
-4. Na primeira abertura, siga o passo a passo. Você vai precisar do **Claude Code** ou do **Abacus CLI** instalado e
-   com login na sua conta, e do **ffmpeg** para cortar os vídeos (o próprio Estúdio mostra os comandos de instalação).
+Os pacotes estão na [versão mais nova](https://github.com/hallentech/estudio-releases/releases/latest).
+
+- **Mac (Apple Silicon ou Intel):** abra o `.dmg` e arraste o **Estúdio** para **Aplicativos**. É assinado com o
+  Developer ID da Hallen Tech e notarizado pela Apple: abre direto.
+- **Windows 10 e 11 (64 bits):** abra o instalador `-setup.exe`. Ele ainda não tem a assinatura da Microsoft: se
+  aparecer "O Windows protegeu o computador", clique em **Mais informações** e em **Executar assim mesmo**.
+- **Linux (x86_64):** use o `.AppImage` (com `chmod +x`) ou o `.deb` (`sudo apt install ./Estudio-*.deb`).
+- **Servidor:** imagem Docker `hallentech/estudio` ou pacote `.tar.gz`, pelo
+  [guia do servidor](https://estudio.hallentech.com/docs/).
+
+Na primeira abertura, siga o passo a passo. Você vai precisar do **Claude Code** ou do **Abacus CLI** com login na sua
+conta, e do **ffmpeg**; no Windows e no Linux, também do **Node.js**. O Estúdio mostra os comandos de instalação.
 
 ## Atualizações
 
@@ -86,7 +103,7 @@ conversas e preferências não são tocados pela atualização.
 
 ## Sobre este repositório
 
-Aqui ficam só os pacotes de cada versão: o `.dmg` para instalar e o pacote da atualização automática
-(`.app.tar.gz`, a assinatura `.sig` e o `latest.json`). O código-fonte do Estúdio não é público.
+Aqui ficam os pacotes de cada versão (Mac, Windows, Linux e servidor), os arquivos da atualização automática e o site
+[estudio.hallentech.com](https://estudio.hallentech.com), na pasta `docs/`. O código-fonte do Estúdio não é público.
 
 <div align="center"><sub>Feito pela <a href="https://hallentech.com">Hallen Tech</a>.</sub></div>

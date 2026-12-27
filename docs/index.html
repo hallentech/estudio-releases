@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estúdio | Hallen Tech</title>
-  <meta name="description" content="App de Mac da Hallen Tech para produzir vídeos com inteligência artificial: peça o vídeo, aprove cada etapa e receba pronto.">
+  <meta name="description" content="App da Hallen Tech, para Mac, Windows e Linux, que produz vídeos com inteligência artificial: peça o vídeo, aprove cada etapa e receba pronto.">
   <meta property="og:title" content="Estúdio | Hallen Tech">
-  <meta property="og:description" content="Peça o vídeo, aprove cada etapa e receba pronto. Cortes, montagem, música e legenda feitos pela IA no seu Mac.">
+  <meta property="og:description" content="Peça o vídeo, aprove cada etapa e receba pronto. Cortes, montagem, música e legenda feitos pela IA no seu computador.">
   <meta property="og:image" content="https://estudio.hallentech.com/telas/portao-cortes.png">
   <meta name="theme-color" content="#0b0e14">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -35,7 +35,8 @@
     header .largura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
     .logo img { width: 30px; height: 30px; display: block; }
-    nav a { color: var(--suave); text-decoration: none; margin-left: 22px; font-size: 15px; }
+    nav { display: flex; gap: clamp(12px, 1.6vw, 20px); white-space: nowrap; }
+    nav a { color: var(--suave); text-decoration: none; font-size: 15px; }
     nav a:hover { color: var(--texto); }
     .hero { text-align: center; padding: 56px 0 24px; }
     .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
@@ -104,10 +105,10 @@
     .destaque .moldura { margin-top: 8px; box-shadow: 0 40px 100px -30px rgba(1,131,251,.45); }
     .destaque .passos { margin-top: 28px; }
     .destaque .cartao .n { background: rgba(3,231,252,.12); color: #03e7fc; }
+    @media (max-width: 960px) { nav { display: none; } }
     @media (max-width: 820px) {
       .tela, .tela.inversa { grid-template-columns: 1fr; gap: 18px; }
       .tela.inversa .texto { order: 0; }
-      nav { display: none; }
       footer.fixo .curto { display: none; }
     }
   </style>
@@ -116,7 +117,7 @@
   <header>
     <div class="largura">
       <a class="logo" href="#"><img src="icone.png" alt="">Estúdio</a>
-      <nav><a href="#celular">Celular</a><a href="#backup">Backup</a><a href="#arquivos">Arquivos</a><a href="#servidor">Servidor</a><a href="#redes">Redes sociais</a><a href="#galeria">Galeria 3D</a><a href="#como">Como funciona</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a><a href="docs/">Guia do servidor</a></nav>
+      <nav><a href="#decidir">Novidades</a><a href="#celular">Celular</a><a href="#backup">Backup</a><a href="#arquivos">Arquivos</a><a href="#servidor">Servidor</a><a href="#redes">Redes</a><a href="#galeria">Galeria 3D</a><a href="#telas">Telas</a><a href="#instalar">Instalar</a><a href="docs/">Guia do servidor</a></nav>
     </div>
   </header>
 
@@ -147,8 +148,39 @@
       </div>
     </section>
 
+    <section id="decidir" class="largura destaque">
+      <span class="selo">Novo na 2.1</span>
+      <h2>Decidir: <span>tudo o que espera por você, num lugar só.</span></h2>
+      <p class="sub">A lista de um lado, a aprovação completa do outro: veja o vídeo, ouça a narração, responda as perguntas e aprove. Ao decidir, o Estúdio já abre a próxima, de todos os projetos.</p>
+      <div class="moldura">
+        <div class="barra"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b></div>
+        <img src="telas/decidir.png" alt="Tela Decidir com três aprovações de dois projetos na lista e, ao lado, o corte final do Bolo de cenoura com o player, o botão Comentar em 0:14, os atalhos de ajuste e os botões Aprovar e Pedir ajuste" loading="lazy">
+      </div>
+      <div class="passos">
+        <div class="cartao"><div class="n">1</div><h3>Rápido no teclado</h3><p>J e K trocam de aprovação e ⌘↩ aprova (Ctrl+Enter no Windows e no Linux). As simples você marca e aprova todas de uma vez.</p></div>
+        <div class="cartao"><div class="n">2</div><h3>Ajuste em um toque</h3><p>Cada etapa traz os pedidos mais comuns, como "Cortar um trecho" ou "Legenda maior". Toque, complete se quiser e mande.</p></div>
+        <div class="cartao"><div class="n">3</div><h3>O problema antes do clique</h3><p>Horário que já passou, acesso faltando ou imagem com erro aparecem antes de você aprovar a postagem, com o botão para reagendar ali mesmo.</p></div>
+        <div class="cartao"><div class="n">4</div><h3>O Início avisa o que vai travar</h3><p>Uma publicação marcada para logo que ainda espera a sua decisão aparece no Início, a tempo de decidir ou mudar o horário.</p></div>
+      </div>
+      <div class="tela">
+        <div class="texto"><h3>Comente num ponto do vídeo</h3><p>Pause onde viu o problema, clique em "Comentar em 0:14" e escreva. A IA recebe o instante, o seu texto e a imagem daquele ponto, então sabe exatamente o que corrigir.</p></div>
+        <img src="telas/comentar-video.png" alt="Corte final pausado em 0:14, com o comentário Diminui o título preso a esse instante e o botão Pedir ajuste com o comentário" loading="lazy">
+      </div>
+      <div class="tela inversa">
+        <div class="texto"><h3>Saiba quando um vídeo vai mal</h3><p>O Estúdio compara cada vídeo com os anteriores do mesmo formato, na mesma idade: 24 horas, 3 dias e 7 dias. Com menos da metade do normal, você recebe o aviso, também no celular, com pistas do que mudou.</p></div>
+        <img src="telas/desempenho.png" alt="Tela Desempenho com o vídeo Bolo de cenoura fofinho abaixo do normal: 310 visualizações em 24 horas contra 1.400, 78% a menos, e a lista O que mudou" loading="lazy">
+      </div>
+      <div class="tela">
+        <div class="texto"><h3>A mensagem do WhatsApp já pronta</h3><p>Quando o vídeo sai, a mensagem para o seu grupo já está escrita, com o link. Copie ou abra no WhatsApp: quem envia é sempre você.</p></div>
+        <img src="telas/whatsapp.png" alt="Produção Pão de queijo em 20 minutos com o resultado no YouTube e o cartão Mensagem para o WhatsApp, com os botões Copiar e Abrir no WhatsApp" loading="lazy">
+      </div>
+      <div class="tela inversa">
+        <div class="texto"><h3>Nada esquecido depois de publicar</h3><p>Ligar a monetização, fixar o comentário, pôr o título B no teste A/B: o que o YouTube não deixa um app fazer fica em Pendências, com o número no menu e o link que abre a página certa.</p></div>
+        <img src="telas/pendencias.png" alt="Tela Pendências com dois vídeos esperando ligar a monetização, cada um com a caixa para marcar e o link Abrir no Studio" loading="lazy">
+      </div>
+    </section>
+
     <section id="celular" class="largura destaque">
-      <span class="selo">Novo</span>
       <h2>Aprove pelo celular: <span>o Estúdio no seu Telegram.</span></h2>
       <p class="sub">Os portões chegam no celular com os botões: aprove o vídeo, peça ajuste, decida a lista item a item, escolha a pronúncia ouvindo as amostras e responda as perguntas do roteiro, de onde estiver. E o que acontece depois de publicar também vem até você.</p>
       <div class="passos">
@@ -260,18 +292,18 @@
       <h2>Feito para quem produz</h2>
 
       <div class="tela">
-        <div class="texto"><h3>Início: todos os projetos numa tela</h3><p>O Estúdio abre no que precisa de você: as aprovações esperando, as conversas trabalhando agora e as próximas publicações de todos os projetos. Embaixo, cada projeto com as produções e a etapa em que estão, e os números do mês.</p></div>
-        <img src="telas/inicio.png" alt="Tela de Início com uma narração esperando decisão, uma montagem trabalhando agora, as próximas publicações e os projetos Receitas da Ana e Viagens pelo Sul com as produções e a etapa de cada uma" loading="lazy">
+        <div class="texto"><h3>Início: todos os projetos numa tela</h3><p>O Estúdio abre no que precisa de você: as aprovações esperando, as conversas trabalhando agora e as próximas publicações de todos os projetos. Embaixo, cada projeto com as produções e a etapa em que estão.</p></div>
+        <img src="telas/inicio.png" alt="Tela de Início com três aprovações esperando, duas tarefas no YouTube Studio, uma narração trabalhando agora, as próximas publicações e os projetos Receitas da Ana e Viagens pelo Sul com a etapa de cada produção" loading="lazy">
       </div>
 
       <div class="tela inversa">
-        <div class="texto"><h3>Painel de cada projeto</h3><p>As conversas recentes, o gasto do projeto e cada produção numa linha, com a etapa em que está: um clique abre a produção. Barra de menus, ⌘K para buscar e tema claro ou escuro conforme o sistema.</p></div>
-        <img src="telas/painel.png" alt="Painel do projeto Receitas da Ana com as conversas recentes, o gasto registrado e quatro produções, cada uma com a etapa (próximo: roteiro, narração, envio ou enviado) e o botão Abrir" loading="lazy">
+        <div class="texto"><h3>Painel de cada projeto</h3><p>As conversas, o gasto do projeto e cada produção numa linha, com a etapa em que está: um clique abre a produção. Barra lateral só com o do dia a dia, ⌘K para buscar e tema claro ou escuro conforme o sistema.</p></div>
+        <img src="telas/painel.png" alt="Painel do projeto Receitas da Ana com os totais de produções, conversas e custo, e sete produções, cada uma com a etapa (enviado ou próximo: narração) e o botão Abrir" loading="lazy">
       </div>
 
       <div class="tela">
-        <div class="texto"><h3>Novo pedido</h3><p>Comece escrevendo o que você quer. Os vídeos brutos e a música entram arrastando do Finder, e as opções ficam num bloco com o resumo do que vale: tipo, destino, quando publicar, narração (voz clonada, áudio do próprio vídeo ou sem narração), a ferramenta de vídeo (Remotion ou HyperFrames) e o motor de IA. Um vídeo longo também vira cortes curtos.</p></div>
-        <img src="telas/novo-pedido.png" alt="Novo pedido com o texto do pedido no topo, o material (vídeos brutos e música) e o bloco Opções do pedido recolhido, com o resumo Corte, Instagram, Áudio do vídeo gravado, Remotion e Claude Code" loading="lazy">
+        <div class="texto"><h3>Novo pedido</h3><p>Escreva o que você quer e envie. As opções ficam recolhidas numa linha com o que vale: tipo, destino, narração (voz clonada, áudio do próprio vídeo ou sem narração), a ferramenta de vídeo e o motor de IA. Vídeos brutos e música entram arrastando, e um vídeo longo também vira cortes curtos.</p></div>
+        <img src="telas/novo-pedido.png" alt="Novo pedido com o texto de um vídeo de brigadeiro de colher, o bloco Opções do pedido recolhido com o resumo e o botão Enviar pedido" loading="lazy">
       </div>
 
       <div class="tela inversa">
@@ -300,7 +332,7 @@
       </div>
 
       <div class="tela">
-        <div class="texto"><h3>Pronúncia escolhida ouvindo</h3><p>Nomes novos chegam em amostras, cada opção dentro da frase do vídeo. Ouça, escolha uma ou peça outras com uma dica. As escolhas ficam guardadas no projeto e valem para as próximas produções.</p></div>
+        <div class="texto"><h3>Pronúncia escolhida ouvindo</h3><p>Nomes novos chegam em amostras, cada opção dentro da frase do vídeo. Ouça, escolha uma ou peça outras com uma dica. A escolha fica guardada e vale para as próximas produções, também nos outros projetos.</p></div>
         <img src="telas/portao-amostras.png" alt="Amostras de pronúncia com as opções A e B de cada nome, o botão para ouvir e a dica para gerar outras" loading="lazy">
       </div>
 
@@ -315,8 +347,8 @@
       </div>
 
       <div class="tela inversa">
-        <div class="texto"><h3>Revisão: tudo o que espera por você, numa tela</h3><p>Vídeos, thumbnails e prévias de todos os projetos lado a lado. Aprove um por um ou marque vários e aprove de uma vez; peça ajuste com um comentário ali mesmo. O que pede escolha item a item abre na conversa.</p></div>
-        <img src="telas/revisao.png" alt="Tela de revisão com quatro aprovações de três projetos, duas marcadas para aprovar em lote" loading="lazy">
+        <div class="texto"><h3>Uma pronúncia, todos os projetos</h3><p>O que você aprovou num projeto a IA já usa nos outros, sem passar por cima do que foi decidido em cada um. Quer fixar? "Adotar" grava a pronúncia no projeto.</p></div>
+        <img src="telas/pronuncias.png" alt="Tela Pronúncias do projeto Receitas da Ana com uma decidida ali e duas vindas de Viagens pelo Sul, com o botão adotar" loading="lazy">
       </div>
 
       <div class="tela">
@@ -330,10 +362,10 @@
       </div>
 
       <div class="tela">
-        <div class="texto"><h3>Também no celular</h3><p>Com o Estúdio no servidor, abra pelo navegador do celular ou, com HTTPS, instale como app na tela inicial. A tela se ajusta: barra embaixo com Início, Conversas, Novo pedido e Revisão, menu lateral com todos os projetos, abas que rolam de lado e listas que abrem o detalhe.</p></div>
+        <div class="texto"><h3>Também no celular</h3><p>Com o Estúdio no servidor, abra pelo navegador do celular ou, com HTTPS, instale como app na tela inicial. A tela se ajusta: barra embaixo com Início, Conversas, Novo pedido, Decidir e Menu, botões do tamanho do dedo e a decisão sempre à mão no pé da tela.</p></div>
         <div class="celulares">
-          <img src="telas/celular-inicio.png" alt="Início no celular com a narração esperando decisão, a montagem trabalhando agora, as próximas publicações e a barra inferior com Início, Conversas, Novo pedido, Revisão e Menu" loading="lazy">
-          <img src="telas/celular-menu.png" alt="Menu lateral no celular com o Início, os projetos, as telas do projeto (com Arquivos) e as de todos os projetos, até Ajustes" loading="lazy">
+          <img src="telas/celular-inicio.png" alt="Início no celular com as aprovações esperando e a barra inferior com Início, Conversas, Novo pedido, Decidir e Menu" loading="lazy">
+          <img src="telas/celular-decidir.png" alt="Perguntas do roteiro do pudim no celular, uma já respondida, com os botões da decisão no pé da tela" loading="lazy">
         </div>
       </div>
     </section>
@@ -342,9 +374,9 @@
       <h2>E mais</h2>
       <p class="sub">O que torna o dia a dia mais leve.</p>
       <div class="grade">
-        <div class="cartao"><h3>Primeira abertura guiada</h3><p>Seu nome, a pasta dos projetos, o motor de IA e as ferramentas do Mac, e o primeiro projeto já pronto.</p></div>
+        <div class="cartao"><h3>Primeira abertura guiada</h3><p>Seu nome, a pasta dos projetos, o motor de IA e as ferramentas do computador, e o primeiro projeto já pronto.</p></div>
         <div class="cartao"><h3>Cortes de um vídeo</h3><p>Escolha uma live, aula ou podcast longo: a IA transcreve, propõe cortes curtos com gancho e avisa se aparecer dado pessoal. Você aprova cada corte antes da montagem, e o original fica intocado. Guarde as opções num pedido salvo ou peça os cortes de outra conversa do Claude, pelo MCP do Estúdio.</p></div>
-        <div class="cartao"><h3>Remotion ou HyperFrames</h3><p>Escolha como o vídeo é montado: o padrão do projeto, um por tipo de pedido ou no próprio pedido. O preview do HyperFrames abre dentro do app.</p></div>
+        <div class="cartao"><h3>Remotion ou HyperFrames</h3><p>Escolha como o vídeo é montado: o padrão do projeto, um por tipo de pedido ou no próprio pedido. O editor do HyperFrames abre dentro do app, para o vídeo, os shorts e as thumbnails, também com o Estúdio no servidor.</p></div>
         <div class="cartao"><h3>Claude Code ou Abacus</h3><p>Escolha o motor de IA por projeto, com a sua própria conta.</p></div>
         <div class="cartao"><h3>Avisos do sistema</h3><p>Quando a IA precisa de você, o aviso leva direto para a conversa que está esperando.</p></div>
         <div class="cartao"><h3>@ para citar outro projeto</h3><p>A IA consulta materiais de outro projeto sem misturar as regras do pedido.</p></div>
@@ -354,7 +386,10 @@
         <div class="cartao"><h3>Consumo à vista</h3><p>A barra lateral mostra quanto já foi usado do Claude, do Abacus e do ElevenLabs, sem abrir o site de cada um.</p></div>
         <div class="cartao"><h3>Render no seu computador</h3><p>Com o Estúdio no servidor, o render pode rodar no Mac, no Linux ou no Windows conectado. O botão Testar confere o computador antes, e se ele falhar o render volta sozinho para o servidor.</p></div>
         <div class="cartao"><h3>Avatar do HeyGen</h3><p>A IA pede um trecho com o seu avatar, ou com uma foto animada, e o pedido passa por um portão com o custo antes de gastar. O fundo verde sai recortado.</p></div>
-        <div class="cartao"><h3>Quanto custa cada projeto</h3><p>O painel soma o gasto das conversas de cada projeto, mesmo sem relatório próprio.</p></div>
+        <div class="cartao"><h3>Quanto custa cada projeto</h3><p>O painel soma o gasto das conversas de cada projeto, mesmo sem relatório próprio, e a tela Gastos inclui a voz do ElevenLabs e o avatar do HeyGen.</p></div>
+        <div class="cartao"><h3>A IA aprende com o que já saiu</h3><p>As conversas do projeto recebem os números dos vídeos publicados, para escolher gancho, formato e título pelo que funcionou. Dá para desligar.</p></div>
+        <div class="cartao"><h3>Resultado em todas as redes</h3><p>Além do YouTube, os números do Instagram, do Facebook e do LinkedIn aparecem em cada produção, pelo Postiz.</p></div>
+        <div class="cartao"><h3>Uma chave do ElevenLabs para tudo</h3><p>Grave a chave uma vez e use na narração de todos os projetos, sem configurar um por um.</p></div>
       </div>
     </section>
 
