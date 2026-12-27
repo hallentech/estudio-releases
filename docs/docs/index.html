@@ -99,6 +99,7 @@
       <a href="#docker">Instalar com Docker</a>
       <a href="#linux">Instalar no Linux (systemd)</a>
       <a href="#acesso">Acessar de fora</a>
+      <a href="#previas">Prévias por fora</a>
       <a href="#entrar">Primeiro acesso</a>
       <a href="#projetos">Levar os projetos</a>
       <a href="#chaves">Chaves e contas</a>
@@ -109,6 +110,8 @@
       <a href="#arquivos">Arquivos e git</a>
       <a href="#render-computador">Renderizar no seu computador</a>
       <a href="#uso">No dia a dia</a>
+      <a href="#decidir">Decidir</a>
+      <a href="#publicar">Depois de publicar</a>
       <a href="#atualizar">Atualizar e voltar</a>
       <a href="#comandos">Comandos</a>
       <a href="#problemas">Problemas comuns</a>
@@ -147,7 +150,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/saida" hallentech/estudio e
 sh configurar.sh</code></pre>
       <p>O <code>estudio-kit</code> grava na pasta o <code>docker-compose.yml</code>, o <code>env.exemplo</code>, o README e os scripts. O <code>configurar.sh</code>:</p>
       <ol>
-        <li>pergunta a pasta dos dados (padrão <code>/srv/estudio</code>), a versão (<code>latest</code>, <code>staging</code> ou uma fixa, como <code>0.26.0</code>), a porta (padrão <code>4317</code>) e os endereços de acesso;</li>
+        <li>pergunta a pasta dos dados (padrão <code>/srv/estudio</code>), a versão (<code>latest</code>, <code>staging</code> ou uma fixa, como <code>2.1.0</code>), a porta (padrão <code>4317</code>) e os endereços de acesso;</li>
         <li>cria as pastas com o dono certo (uid 1000) e o <code>.env</code>;</li>
         <li>sobe o contêiner, que instala o Claude Code na primeira subida pelo instalador oficial;</li>
         <li>pede a senha do Estúdio (mínimo de 10 caracteres);</li>
@@ -183,6 +186,7 @@ docker compose -p estudio exec -it estudio claude          <span class="com"># /
         <tr><td><code>ESTUDIO_PASTA</code></td><td><code>/srv/estudio</code></td><td>Pasta dos volumes.</td></tr>
         <tr><td><code>ESTUDIO_PORTA_FORA</code></td><td><code>4317</code></td><td>Porta da tela no servidor (só em <code>127.0.0.1</code>).</td></tr>
         <tr><td><code>ESTUDIO_HOSTS</code></td><td>vazio</td><td>Endereços de acesso além de <code>127.0.0.1</code> e <code>localhost</code>, com a porta, separados por vírgula.</td></tr>
+        <tr><td><code>ESTUDIO_HOST_PREVIAS</code></td><td>vazio</td><td>Nome só das prévias, sem porta, atrás de um proxy ou túnel com HTTPS (veja <a href="#previas">Prévias por fora</a>).</td></tr>
         <tr><td><code>ESTUDIO_PROXY_CONFIAVEL</code></td><td><code>0</code></td><td><code>1</code> só atrás de um proxy que preenche <code>X-Forwarded-For</code>.</td></tr>
         <tr><td><code>ESTUDIO_RCLONE_DESTINO</code></td><td>vazio</td><td>Destino da cópia simples com o rclone, ex.: <code>onedrive:Estudio</code>.</td></tr>
       </table>
@@ -190,9 +194,9 @@ docker compose -p estudio exec -it estudio claude          <span class="com"># /
 
       <h2 id="linux">Instalar no Linux com systemd (sem Docker)</h2>
       <h3>1. Baixe o pacote do servidor</h3>
-      <a class="baixar" id="pacote-servidor" href="https://github.com/hallentech/estudio-releases/releases/latest">Pacote do servidor <span class="v">0.26.0</span> (.tar.gz)</a>
+      <a class="baixar" id="pacote-servidor" href="https://github.com/hallentech/estudio-releases/releases/latest">Pacote do servidor <span class="v">2.1.0</span> (.tar.gz)</a>
       <p>Ou direto na VPS, conferindo o SHA-256:</p>
-      <pre><code>V=<span class="v">0.26.0</span>
+      <pre><code>V=<span class="v">2.1.0</span>
 U=https://github.com/hallentech/estudio-releases/releases/download/v$V
 curl -fLO "$U/estudio-servidor-$V-linux.tar.gz" -fLO "$U/estudio-servidor-$V-linux.tar.gz.sha256"
 sha256sum -c "estudio-servidor-$V-linux.tar.gz.sha256"
@@ -218,6 +222,7 @@ estudio-servidor estado                           <span class="com"># serviço a
         <tr><td><code>ESTUDIO_ENDERECO</code></td><td>Onde escutar; padrão <code>127.0.0.1</code>.</td></tr>
         <tr><td><code>ESTUDIO_PORTA</code></td><td>Porta; padrão <code>4317</code>.</td></tr>
         <tr><td><code>ESTUDIO_HOSTS</code></td><td>Nomes pelos quais a tela é aberta (ex.: <code>vps.seu-tailnet.ts.net</code>), separados por vírgula.</td></tr>
+        <tr><td><code>ESTUDIO_HOST_PREVIAS</code></td><td>Nome só das prévias, sem porta, atrás de um proxy ou túnel com HTTPS (veja <a href="#previas">Prévias por fora</a>).</td></tr>
         <tr><td><code>ESTUDIO_PROXY_CONFIAVEL</code></td><td><code>1</code> atrás de um proxy (Caddy, <code>tailscale serve</code>).</td></tr>
         <tr><td><code>ESTUDIO_RCLONE_DESTINO</code></td><td>Destino da cópia diária com o rclone.</td></tr>
       </table>
@@ -231,13 +236,34 @@ estudio-servidor estado                           <span class="com"># serviço a
       <h3>Tailscale (recomendado para o dia a dia)</h3>
       <pre><code>sudo tailscale serve --bg 4317</code></pre>
       <p>Publica o Estúdio só dentro da sua tailnet, com HTTPS. Ponha o nome da máquina (ex.: <code>vps.seu-tailnet.ts.net</code>) em <code>ESTUDIO_HOSTS</code> e <code>ESTUDIO_PROXY_CONFIAVEL=1</code>. No Docker, a outra opção é trocar o <code>127.0.0.1</code> das portas do <code>docker-compose.yml</code> pelo IP da Tailscale.</p>
-      <h3>Domínio com HTTPS (Caddy, Nginx, Traefik)</h3>
+      <h3>Domínio com HTTPS (Caddy, Nginx, Traefik, Cloudflare Tunnel)</h3>
       <pre><code><span class="com"># /etc/caddy/Caddyfile</span>
 estudio.seudominio.com {
     reverse_proxy 127.0.0.1:4317
 }</code></pre>
-      <p>Ponha o domínio em <code>ESTUDIO_HOSTS</code> e <code>ESTUDIO_PROXY_CONFIAVEL=1</code>. Cada prévia (portas 4110 a 4112 e 3210 a 3212) precisa de um endereço com HTTPS próprio, se você for usá-las por fora.</p>
+      <p>Ponha o domínio em <code>ESTUDIO_HOSTS</code> e <code>ESTUDIO_PROXY_CONFIAVEL=1</code>. Para abrir o Remotion Studio e o editor do HyperFrames por esse caminho, falta um segundo nome: veja <a href="#previas">Prévias por fora</a>.</p>
       <div class="aviso"><b>Nunca abra a porta 4317 direto para a internet sem HTTPS.</b>O Estúdio roda agentes que executam comandos na máquina. Mesmo com a senha, prefira a Tailscale ou um proxy com HTTPS.</div>
+
+      <h2 id="previas">Prévias por fora: Remotion Studio e HyperFrames</h2>
+      <p>O Remotion Studio e o editor do HyperFrames abrem dentro do Estúdio, cada um numa porta própria do servidor. O que falta configurar depende de como você chega nele:</p>
+      <table>
+        <tr><th>Caminho</th><th>O que fazer</th></tr>
+        <tr><td>Túnel SSH</td><td>Inclua as portas: <code>-L 4110:127.0.0.1:4110 -L 3210:127.0.0.1:3210</code>.</td></tr>
+        <tr><td>IP da Tailscale</td><td>Nada: as portas das prévias já chegam até você.</td></tr>
+        <tr><td>Domínio com HTTPS ou Cloudflare Tunnel</td><td>Crie um segundo nome só para as prévias, como abaixo.</td></tr>
+      </table>
+      <h3>O segundo nome</h3>
+      <p>Aponte um nome novo para a <b>mesma porta do Estúdio</b>. No Caddy:</p>
+      <pre><code><span class="com"># /etc/caddy/Caddyfile</span>
+estudio.seudominio.com, estudio-previa.seudominio.com {
+    reverse_proxy 127.0.0.1:4317
+}</code></pre>
+      <p>No Cloudflare Tunnel, crie um segundo endereço público com o mesmo serviço, <code>http://localhost:4317</code>. Depois, na configuração do servidor (<code>.env</code> no Docker, <code>servidor.env</code> no nativo):</p>
+      <pre><code><span class="com"># configuração do servidor</span>
+ESTUDIO_HOST_PREVIAS=estudio-previa.seudominio.com</code></pre>
+      <p>Aplique com <code>docker compose -p estudio up -d --no-build</code> ou <code>sudo estudio-servidor reiniciar</code>. O nome vai sem porta e precisa ser diferente dos de <code>ESTUDIO_HOSTS</code>.</p>
+      <p>O Estúdio repassa esse nome para a última prévia que você abriu. As portas das prévias não saem do servidor, e só abre quem já entrou no Estúdio.</p>
+      <div class="aviso info"><b>Reinicie com o Estúdio parado.</b>Aplicar a configuração reinicia o serviço e interrompe conversas e renders em andamento.</div>
 
       <h2 id="entrar">Primeiro acesso</h2>
       <ol>
@@ -261,8 +287,9 @@ estudio.seudominio.com {
       <p>Tudo entra pela tela, em <b>Ajustes → Acessos</b>, e fica em <code>dados/</code> em arquivos com permissão 600 (servidor não tem Keychain).</p>
       <table>
         <tr><th>Conta</th><th>Como ligar no servidor</th></tr>
-        <tr><td>ElevenLabs</td><td>Cole a chave da API (<code>sk_…</code>).</td></tr>
-        <tr><td>Postiz</td><td>Cole a chave da API. O monitor avisa quando um post dá erro ou não sai no horário.</td></tr>
+        <tr><td>ElevenLabs</td><td>Cole a chave da API (<code>sk_…</code>). Ela serve para o saldo e os gastos; marque "Usar esta chave também na narração de todos os projetos" para não repetir a chave em cada projeto.</td></tr>
+        <tr><td>Postiz</td><td>Cole a chave da API. O monitor avisa quando um post dá erro ou não sai no horário, e os números das redes vêm por ele. Sem a chave, o portão de postagem avisa antes do clique e leva a Acessos.</td></tr>
+        <tr><td>HeyGen (opcional)</td><td>Cole a chave da API para usar trechos com avatar. Cada avatar passa por um portão com o custo estimado e o saldo, e nada é cobrado antes de você aprovar.</td></tr>
         <tr><td>YouTube</td><td>Cole o <code>client_secret.json</code> do Google Cloud, escolha a conta e conecte cada projeto ao canal dele (Configuração do projeto). No fim do consentimento, o Google abre <code>http://127.0.0.1:…</code>, que não carrega: copie esse endereço da barra e cole no Estúdio. Marque a leitura do Analytics para a tela Desempenho. Com o app do Google Cloud em "Teste", o acesso vence em 7 dias, e o Estúdio avisa um dia antes.</td></tr>
         <tr><td>GitHub e GitLab</td><td>Login do <code>gh</code> e do <code>glab</code> pela tela.</td></tr>
         <tr><td>Telegram</td><td>Veja <a href="#celular">Celular</a>.</td></tr>
@@ -276,6 +303,7 @@ estudio.seudominio.com {
         <li>Pronto: os portões chegam no celular com os botões. Dá para aprovar, pedir ajuste, decidir listas item a item, escolher amostras de pronúncia ouvindo o áudio e responder perguntas do enredo.</li>
       </ol>
       <p>Também chegam os avisos do Postiz, os comentários novos do YouTube, as pendências depois de publicar (fixar comentário, título B, vídeo relacionado, com o botão "feito") e, se você quiser, o resumo da semana com o desempenho dos vídeos.</p>
+      <p>Quando um vídeo sai público, o aviso traz a mensagem do WhatsApp pronta: toque para copiar ou use "Mandar no WhatsApp". O alerta de queda também chega por aqui (veja <a href="#publicar">Depois de publicar</a>).</p>
 
       <h2 id="mcp">MCP: o Claude de outra máquina usando o Estúdio</h2>
       <p>O Estúdio responde MCP em <code>&lt;endereço&gt;/mcp</code>. Em <b>Ajustes → Sistema → Chaves do MCP</b>, crie uma chave por lugar (completa: consultar e mandar pedidos; só leitura: consultar). O token aparece uma vez, com o comando pronto:</p>
@@ -320,17 +348,41 @@ estudio.seudominio.com {
       <ul>
         <li><b>Arquivos:</b> pela tela, vídeos e músicas sobem em partes de 32 MB (até 50 GB por arquivo), e o envio continua de onde parou se a rede cair. No app conectado, use "Escolher…" (arrastar do Finder só vale no Estúdio local). Cada prévia tem o link "Baixar".</li>
         <li><b>Anexos na conversa:</b> pelo clipe, arrastando ou colando um print. Ficam em <code>.estudio/anexos/</code> dentro do projeto, fora do git; a IA vê as imagens na própria mensagem.</li>
-        <li><b>Prévias:</b> "Abrir no Remotion Studio" e "Abrir no HyperFrames" funcionam de fora, sempre atrás do login do Estúdio.</li>
+        <li><b>Prévias:</b> "Abrir no Remotion Studio" e "Abrir no editor do HyperFrames" funcionam de fora, sempre atrás do login do Estúdio. No HyperFrames dá para escolher o vídeo principal, um short ou a thumbnail, e o que você edita é salvo nos arquivos do projeto. Por domínio com HTTPS, configure antes as <a href="#previas">prévias por fora</a>.</li>
+        <li><b>Pronúncias:</b> o que você decidiu ouvindo num projeto vale nos outros, sem passar por cima do que o próprio projeto já decidiu. Em Pronúncias, o cartão "De outros projetos" mostra o que veio de fora, e "adotar" grava neste.</li>
         <li><b>Avisos:</b> o navegador mostra a notificação quando a aba não está em foco (pede permissão; precisa de HTTPS ou <code>127.0.0.1</code>). O app conectado usa os avisos do sistema, e o Telegram leva tudo ao celular.</li>
         <li><b>Links dos portões:</b> abrem em abas novas do navegador de quem está olhando; permita pop-ups do endereço.</li>
-        <li><b>Desempenho:</b> a tela Desempenho mostra views, horas assistidas, quanto foi assistido em média e inscritos de cada vídeo, pelo YouTube Analytics (marque a leitura do Analytics ao conectar o YouTube).</li>
+        <li><b>Desempenho:</b> a tela Desempenho mostra views, horas assistidas, quanto foi assistido em média e inscritos de cada vídeo, pelo YouTube Analytics (marque a leitura do Analytics ao conectar o YouTube). "Mandar estes números ao Claude nas conversas do projeto" deixa ele usar os resultados nos próximos roteiros.</li>
       </ul>
+
+      <h2 id="decidir">Decidir: tudo o que espera você</h2>
+      <p>A tela <b>Decidir</b> junta os portões de todos os projetos: a lista de um lado, o portão completo do outro. O número no menu diz quantos faltam.</p>
+      <ul>
+        <li><b>Pelo teclado:</b> <code>J</code> e <code>K</code> trocam de portão, e <code>⌘</code> ou <code>Ctrl</code> + <code>Enter</code> aprova. Depois de cada decisão, a tela passa sozinha para o próximo.</li>
+        <li><b>Vários de uma vez:</b> marque os portões simples e use "Aprovar marcados".</li>
+        <li><b>Comentar num ponto do vídeo:</b> pause, clique em "Comentar em m:ss", escreva e use "Pedir ajuste com o comentário". O Claude recebe o tempo, o texto e a imagem daquele instante.</li>
+        <li><b>Horário vencido:</b> o Aprovar fica desligado e o portão oferece "Daqui a 15 min", "Próximo horário livre" ou "Escolher horário…". O Início marca com "vai travar" o que vence em menos de 30 minutos.</li>
+      </ul>
+
+      <h2 id="publicar">Depois de publicar</h2>
+      <h3>Pendências</h3>
+      <p>O menu <b>Pendências</b> reúne o que só você pode fazer à mão: fixar o comentário, o teste A/B do título, o vídeo relacionado no short, os rascunhos do TikTok e o registro das produções que ficaram públicas. Cada item do YouTube tem o texto para copiar e o link direto do YouTube Studio.</p>
+      <p>Para lembrar também dos anúncios, ligue em <b>Configurar projeto → Publicação</b> a opção "Lembrar de ligar a monetização de cada vídeo enviado". Vale para vídeos longos enviados nos últimos 14 dias; a API do YouTube não deixa o Estúdio ligar por você.</p>
+      <h3>Alerta de queda</h3>
+      <p>O Estúdio avisa quando um vídeo longo tem menos da metade das visualizações que os anteriores do mesmo projeto e formato tinham na mesma idade: 24 horas, 3 dias e 7 dias. O aviso mostra o que mudou (dia, horário, porcentagem assistida, de onde vieram as visualizações). São pistas, não a causa.</p>
+      <ul>
+        <li>Precisa de pelo menos 4 vídeos anteriores do mesmo formato para comparar. Shorts ficam de fora.</li>
+        <li>O histórico dos vídeos antigos vem do YouTube Analytics. Se o canal foi conectado sem ele, use "Reautorizar" em Ajustes → Acessos.</li>
+        <li>Vem ligado. Para desligar: <b>Desempenho → "Avisar quando um vídeo ficar abaixo do normal"</b>.</li>
+      </ul>
+      <h3>Mensagem do WhatsApp</h3>
+      <p>A página da produção tem o cartão "Mensagem para o WhatsApp", com "Copiar" e "Abrir no WhatsApp". O Estúdio só prepara o texto: quem envia é você.</p>
 
       <h2 id="atualizar">Atualizar e voltar uma versão</h2>
       <h3>Docker</h3>
       <pre><code>sh atualizar.sh               <span class="com"># baixa a imagem da tag do .env e recria, só com o Estúdio ocioso</span>
 sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minutos (timer estudio-atualiza)</span></code></pre>
-      <p>Para voltar, ponha a versão anterior em <code>ESTUDIO_VERSAO</code> (ex.: <code>0.15.0</code>) e rode <code>docker compose -p estudio up -d --no-build</code>. Para trazer a versão nova do kit (compose, README e scripts), rode o <code>estudio-kit</code> de novo na mesma pasta: o <code>.env</code> não é tocado.</p>
+      <p>Para voltar, ponha a versão anterior em <code>ESTUDIO_VERSAO</code> (ex.: <code>2.0.2</code>) e rode <code>docker compose -p estudio up -d --no-build</code>. Para trazer a versão nova do kit (compose, README e scripts), rode o <code>estudio-kit</code> de novo na mesma pasta: o <code>.env</code> não é tocado.</p>
       <h3>Linux nativo</h3>
       <p>Baixe o pacote novo e rode <code>sudo ./instalar.sh</code> de dentro dele. Os dados e o <code>servidor.env</code> ficam; a versão anterior vai para <code>/opt/estudio.anterior</code>. Para voltar: troque as duas pastas e rode <code>sudo estudio-servidor reiniciar</code>.</p>
       <p>O Claude Code se atualiza sozinho nos dois casos.</p>
@@ -361,6 +413,9 @@ sh instalar-atualizacao.sh    <span class="com"># ou automático, a cada 10 minu
         <tr><td>"Clonar" falha com permissão negada</td><td>Cadastre a chave pública do servidor no GitHub ou GitLab e clique em "Testar".</td></tr>
         <tr><td>Push ou pull recusado por permissão na tela Arquivos → Git</td><td>A chave SSH do servidor precisa ter escrita no repositório (no GitHub, "Allow write access" na deploy key). Teste em Ajustes → Acessos → Git.</td></tr>
         <tr><td>Cinco senhas erradas</td><td>Espere 15 minutos. Atrás de proxy, sem <code>ESTUDIO_PROXY_CONFIAVEL=1</code> o limite vale para todos juntos.</td></tr>
+        <tr><td>"Este servidor ainda não tem endereço para as prévias"</td><td>Você entrou por um domínio com HTTPS e falta o segundo nome. Configure <code>ESTUDIO_HOST_PREVIAS</code> (<a href="#previas">Prévias por fora</a>).</td></tr>
+        <tr><td>O editor do HyperFrames mostra "Couldn't save…"</td><td>Abra o Estúdio por HTTPS ou por <code>localhost</code> (o túnel SSH serve). Por <code>http://</code> num IP, o navegador bloqueia parte do editor.</td></tr>
+        <tr><td>Aprovar desligado no portão de postagem</td><td>O motivo está no topo do portão: em geral o horário já passou (escolha outro ali mesmo) ou falta a chave do Postiz ("Abrir Acessos").</td></tr>
       </table>
 
       <h2 id="seguranca">Segurança</h2>
